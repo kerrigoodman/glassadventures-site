@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gallery · Glass Adventures</title>
+<meta name="description" content="A gallery of finished kiln-formed glass by Glass Adventures: necklaces and pendants, candle holders and trinket dishes, fridge magnets and sculptural glass, each made by hand in Nelson, New Zealand.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a light-table of finished work. Short intro, filter chips by kind of piece, a masonry wall of photos at their natural shapes, and a full-size viewer that steps through whatever is filtered. */
+:root{
+  --bg:#eef1f2;
+  --surface:#ffffff;
+  --ink:#16232a;
+  --muted:#53646c;
+  --line:#d3dbde;
+  --accent:#0f6f86;
+  --accent-ink:#ffffff;
+  --glow:#d9821f;
+  --viewer-bg:rgba(10,15,17,.94);
+  --viewer-ink:#eef2f3;
+  --viewer-muted:#a3b2b8;
+  --font-display:"Young Serif", Georgia, "Times New Roman", serif;
+  --font-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --step-0:1rem; --step-1:1.2rem; --step-3:clamp(1.8rem,4vw,2.4rem); --step-4:clamp(2.2rem,5.4vw,3.6rem);
+  --gutter:clamp(16px,4vw,40px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10181c; --surface:#18242a; --ink:#e8eef0; --muted:#9fb0b6; --line:#2a3a41;
+    --accent:#5cc2d8; --accent-ink:#0b1417; --glow:#f5b25e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10181c; --surface:#18242a; --ink:#e8eef0; --muted:#9fb0b6; --line:#2a3a41;
+  --accent:#5cc2d8; --accent-ink:#0b1417; --glow:#f5b25e;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:6px}
+.label{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;background:#ffffff;border-radius:10px;padding:4px 8px;text-decoration:none;line-height:0}
+.brand img{display:block;height:52px;width:auto;max-width:100%}
+.nav ul{display:flex;gap:6px 20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav ul a:hover{color:var(--accent)}
+.nav ul a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px);align-items:end;padding-block:clamp(36px,6vw,72px) clamp(24px,4vw,40px)}
+.intro > div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.intro h1{font-size:var(--step-4)}
+.intro p{color:var(--muted);font-size:var(--step-1);max-width:34em}
+.count{display:flex;flex-direction:column;gap:2px;justify-self:end;text-align:right}
+.count strong{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,8vw,5.5rem);line-height:1;color:var(--glow);font-variant-numeric:tabular-nums}
+
+/* filters */
+.filters{position:sticky;top:calc(env(safe-area-inset-top,0px) + 73px);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.filters .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:12px}
+.chip{font-family:var(--font-body);font-size:.92rem;font-weight:500;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip span{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed="true"] span{color:var(--accent-ink)}
+
+/* wall */
+.wall{columns:4 240px;column-gap:16px;padding:28px 0 72px;list-style:none;margin:0}
+.wall li{break-inside:avoid;margin-bottom:16px}
+.wall a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);border-radius:12px}
+.wall img{display:block;width:100%;height:auto;border-radius:12px;background:var(--surface);transition:transform .25s ease, box-shadow .25s ease}
+.wall a:hover img{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(22,35,42,.5)}
+.wall .cap{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.wall .t{font-weight:500;font-size:.95rem}
+.wall .k{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.wall img{transition:none}.wall a:hover img{transform:none}}
+
+.closing{border-top:1px solid var(--line);padding-block:clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.closing h2{font-size:var(--step-3)}
+.closing p{color:var(--muted);max-width:40em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--accent);font-family:var(--font-body);font-size:.95rem;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* viewer */
+dialog.viewer{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--viewer-bg);color:var(--viewer-ink)}
+dialog.viewer::backdrop{background:rgba(10,15,17,.6)}
+.v-inner{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.v-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.v-pos{font-family:var(--font-mono);font-size:.8rem;color:var(--viewer-muted);font-variant-numeric:tabular-nums}
+.v-stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:0}
+.v-stage figure{margin:0;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.v-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px}
+.v-btn{font-family:var(--font-body);font-size:1.4rem;line-height:1;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(238,242,243,.35);background:transparent;color:var(--viewer-ink);cursor:pointer;display:grid;place-items:center}
+.v-btn:hover{border-color:var(--viewer-ink)}
+.v-btn.close{font-size:1rem;width:auto;height:auto;border-radius:999px;padding:8px 16px}
+.v-cap{display:flex;flex-direction:column;gap:4px;max-width:44em;margin:0 auto;text-align:center}
+.v-cap strong{font-family:var(--font-display);font-weight:400;font-size:1.35rem}
+.v-cap span{color:var(--viewer-muted);font-size:.95rem}
+
+@media (max-width:720px){
+  .intro{grid-template-columns:1fr}
+  .count{justify-self:start;text-align:left}
+  .brand img{height:40px}
+  .nav ul{gap:4px 14px}
+  .nav ul a{font-size:.9rem}
+  .filters{position:static}
+  .wall{columns:2 140px;column-gap:12px}
+  .wall li{margin-bottom:12px}
+  .wall .k{display:none}
+  .v-stage{grid-template-columns:minmax(0,1fr)}
+  .v-stage .v-btn{display:none}
+  .v-nav-mobile{display:flex}
+}
+.v-nav-mobile{display:none;justify-content:center;gap:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="images/logo-header.png" alt="Glass Adventures home" width="680" height="128"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="collection.html">Available now</a></li>
+        <li><a href="index.html#making">What I make</a></li>
+        <li><a href="index.html#story">The story</a></li>
+        <li><a href="index.html#kiln">The kiln</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="index.html#workshops">Workshops</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <div>
+      <span class="label">Gallery · finished work</span>
+      <h1>Pieces from the kiln</h1>
+      <p>Every piece here was designed, cut, built and kiln-fired by hand in my Nelson studio, and none will ever be made again. Necklaces take 1–2 firings, fridge magnets 1–3, candle holders and trinket dishes 3, and sculptural glass 4–5. Each firing can take up to 24 hours. Tap any piece to see it larger.</p>
+    </div>
+    <p class="count"><strong id="shown">71</strong><span class="label" id="shown-label">pieces shown</span></p>
+  </div>
+
+  <div class="filters">
+    <div class="wrap" role="group" aria-label="Filter pieces">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span>71</span></button>
+      <button class="chip" type="button" data-filter="pendants" aria-pressed="false">Necklaces &amp; pendants <span>39</span></button>
+      <button class="chip" type="button" data-filter="candle" aria-pressed="false">Candle holders &amp; trinket dishes <span>15</span></button>
+      <button class="chip" type="button" data-filter="magnets" aria-pressed="false">Fridge magnets <span>1</span></button>
+      <button class="chip" type="button" data-filter="sculptural" aria-pressed="false">Sculptural glass <span>5</span></button>
+      <button class="chip" type="button" data-filter="more" aria-pressed="false">More from the kiln <span>11</span></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="wall" id="wall">
+      <li data-cat="pendants"><a href="images/gallery/inv-necklace-4.jpg" data-title="Necklace · yellow and teal"><img src="images/gallery/thumbs/inv-necklace-4.jpg" alt="Yellow fused glass necklace with a teal circle and lines, on a display bust" width="381" height="560" loading="lazy"><span class="cap"><span class="t">Necklace · yellow and teal</span><span class="k">Necklace</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/c-red-teal-holder.jpg" data-title="Red and teal candle holder"><img src="images/gallery/thumbs/c-red-teal-holder.jpg" alt="Clear wavy candle holder with red and teal stringer and blue frit" width="560" height="482" loading="lazy"><span class="cap"><span class="t">Red and teal candle holder</span><span class="k">Candle holder</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/inv-necklace-3.jpg" data-title="Necklace · red triangle"><img src="images/gallery/thumbs/inv-necklace-3.jpg" alt="Clear fused glass necklace with a red triangle, stringer lines and confetti frit, on a display bust" width="421" height="560" loading="lazy"><span class="cap"><span class="t">Necklace · red triangle</span><span class="k">Necklace</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-nz-coasters.jpg" data-title="New Zealand coasters"><img src="images/gallery/thumbs/t-nz-coasters.jpg" alt="Four cream coasters with New Zealand map and fern images, stringer and frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">New Zealand coasters</span><span class="k">Coasters</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/inv-necklace-2.jpg" data-title="Necklace · red flower"><img src="images/gallery/thumbs/inv-necklace-2.jpg" alt="Clear fused glass necklace with a red flower and green stringer, on a display figure" width="393" height="560" loading="lazy"><span class="cap"><span class="t">Necklace · red flower</span><span class="k">Necklace</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/inv-necklaces.jpg" data-title="Necklaces on their cards"><img src="images/gallery/thumbs/inv-necklaces.jpg" alt="Fused glass necklaces mounted on Glass Adventures cards" width="560" height="400" loading="lazy"><span class="cap"><span class="t">Necklaces on their cards</span><span class="k">Group</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/c-clear-holder.jpg" data-title="Wavy candle holder"><img src="images/gallery/thumbs/c-clear-holder.jpg" alt="Clear wavy-edged candle holder with a teal line" width="560" height="494" loading="lazy"><span class="cap"><span class="t">Wavy candle holder</span><span class="k">Candle holder</span></span></a></li>
+      <li data-cat="sculptural"><a href="images/gallery/s-curve.jpg" data-title="The curve"><img src="images/gallery/thumbs/s-curve.jpg" alt="Standing curved panel of woven clear glass with blue strips and fine coloured stringer" width="560" height="560" loading="lazy"><span class="cap"><span class="t">The curve</span><span class="k">Sculpture</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/bloom.jpg" data-title="Bloom"><img src="images/gallery/thumbs/bloom.jpg" alt="Long pendant in white and violet glass with a green millefiori flower and a flash of dichroic" width="560" height="420" loading="lazy"><span class="cap"><span class="t">Bloom</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-night-garden.jpg" data-title="Night garden"><img src="images/gallery/thumbs/t-night-garden.jpg" alt="Dark fused panel with speckles of red and green frit and stringer" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Night garden</span><span class="k">Panel</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/tidal.jpg" data-title="Tidal"><img src="images/gallery/thumbs/tidal.jpg" alt="Clear pendant with a cobalt block, orange dots and fine turquoise lines" width="560" height="420" loading="lazy"><span class="cap"><span class="t">Tidal</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/garden-party.jpg" data-title="Garden Party"><img src="images/gallery/thumbs/garden-party.jpg" alt="Leaf-green pendant with pools of red and coral and a yellow corner" width="560" height="420" loading="lazy"><span class="cap"><span class="t">Garden Party</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/c-kiwi-dish.jpg" data-title="Kiwi trinket dish"><img src="images/gallery/thumbs/c-kiwi-dish.jpg" alt="Clear trinket dish with a kiwi image and teal stringer, on a Glass Adventures card" width="504" height="560" loading="lazy"><span class="cap"><span class="t">Kiwi trinket dish</span><span class="k">Dish</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-trio.jpg" data-title="Three pendants"><img src="images/gallery/thumbs/p-trio.jpg" alt="Three pendants in dichroic, violet and black-and-turquoise glass on black cords" width="560" height="447" loading="lazy"><span class="cap"><span class="t">Three pendants</span><span class="k">Group</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-cobalt-drop.jpg" data-title="Cobalt drop"><img src="images/gallery/thumbs/p-cobalt-drop.jpg" alt="Cobalt blue teardrop pendant with a silver bail" width="467" height="560" loading="lazy"><span class="cap"><span class="t">Cobalt drop</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-stripes.jpg" data-title="Yellow and red stripes"><img src="images/gallery/thumbs/t-stripes.jpg" alt="Clear tile with stripes of yellow and red stringer over blue frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Yellow and red stripes</span><span class="k">Panel</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/c-kiwi-holder.jpg" data-title="Kiwi candle holder"><img src="images/gallery/thumbs/c-kiwi-holder.jpg" alt="Clear draped candle holder with a kiwi image and teal stringer" width="560" height="445" loading="lazy"><span class="cap"><span class="t">Kiwi candle holder</span><span class="k">Candle holder</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-crackle.jpg" data-title="Crackled dichroic"><img src="images/gallery/thumbs/p-crackle.jpg" alt="Pendant of black, clear and crackled violet dichroic glass" width="470" height="560" loading="lazy"><span class="cap"><span class="t">Crackled dichroic</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-gold-dichroic.jpg" data-title="Gold dichroic"><img src="images/gallery/thumbs/p-gold-dichroic.jpg" alt="Long clear pendant with a gold dichroic stripe and dots of frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Gold dichroic</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-amber-stick.jpg" data-title="Amber stick"><img src="images/gallery/thumbs/p-amber-stick.jpg" alt="Long amber pendant with red and yellow stringer and black frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Amber stick</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/c-heron-holder.jpg" data-title="Mapua heron candle holder"><img src="images/gallery/thumbs/c-heron-holder.jpg" alt="Clear draped candle holder with a Mapua heron image, red and teal stringer and blue frit" width="557" height="560" loading="lazy"><span class="cap"><span class="t">Mapua heron candle holder</span><span class="k">Candle holder</span></span></a></li>
+      <li data-cat="sculptural"><a href="images/gallery/t-wave-panel.jpg" data-title="Night garden wave"><img src="images/gallery/thumbs/t-wave-panel.jpg" alt="Curved panel with a dark background, green stringer and red and yellow frit" width="560" height="339" loading="lazy"><span class="cap"><span class="t">Night garden wave</span><span class="k">Sculpture</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-black-white.jpg" data-title="Black and white"><img src="images/gallery/thumbs/t-black-white.jpg" alt="White tile with bold black shapes and a heart" width="531" height="560" loading="lazy"><span class="cap"><span class="t">Black and white</span><span class="k">Tile</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-red-triangle.jpg" data-title="Red triangle"><img src="images/gallery/thumbs/p-red-triangle.jpg" alt="Clear pendant with a red triangle, stringer lines and scattered frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Red triangle</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-diamond-dichroic.jpg" data-title="Diamond confetti"><img src="images/gallery/thumbs/p-diamond-dichroic.jpg" alt="Clear diamond pendant with a dichroic centre and confetti frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Diamond confetti</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-autumn.jpg" data-title="Autumn trees dish"><img src="images/gallery/thumbs/d-autumn.jpg" alt="Slumped dish with autumn trees under a blue sky, in the sun" width="560" height="504" loading="lazy"><span class="cap"><span class="t">Autumn trees dish</span><span class="k">Dish</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-white-green.jpg" data-title="White and green"><img src="images/gallery/thumbs/p-white-green.jpg" alt="White pendant streaked with green around a millefiori flower" width="560" height="560" loading="lazy"><span class="cap"><span class="t">White and green</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-black-shard.jpg" data-title="Black shard"><img src="images/gallery/thumbs/p-black-shard.jpg" alt="Clear pendant with a black glass shard and yellow frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Black shard</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-blue-dichroic.jpg" data-title="Blue with dichroic"><img src="images/gallery/thumbs/t-blue-dichroic.jpg" alt="Blue tile with dichroic triangles and a white eye" width="510" height="560" loading="lazy"><span class="cap"><span class="t">Blue with dichroic</span><span class="k">Tile</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-long-stringer.jpg" data-title="Yellow and red lines"><img src="images/gallery/thumbs/p-long-stringer.jpg" alt="Long clear pendant with yellow and red stringer" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Yellow and red lines</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-autumn-easel.jpg" data-title="Autumn trees, backlit"><img src="images/gallery/thumbs/d-autumn-easel.jpg" alt="The autumn trees dish on an easel with sunlight coming through" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Autumn trees, backlit</span><span class="k">Dish</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-diamond-millefiori.jpg" data-title="Green millefiori diamond"><img src="images/gallery/thumbs/p-diamond-millefiori.jpg" alt="Clear diamond pendant with a green millefiori and red stringer" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Green millefiori diamond</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-millefiori-teal.jpg" data-title="Millefiori and teal"><img src="images/gallery/thumbs/p-millefiori-teal.jpg" alt="Clear pendant with a green millefiori and a teal line" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Millefiori and teal</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-red-flower.jpg" data-title="Red flower"><img src="images/gallery/thumbs/p-red-flower.jpg" alt="Clear pendant with a red flower and orange and teal frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Red flower</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-forest.jpg" data-title="Forest dish"><img src="images/gallery/thumbs/d-forest.jpg" alt="Square dish with deep blue and teal trees over a bright forest floor" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Forest dish</span><span class="k">Dish</span></span></a></li>
+      <li data-cat="magnets"><a href="images/gallery/inv-magnets.jpg" data-title="Kiwi &amp; New Zealand magnets"><img src="images/gallery/thumbs/inv-magnets.jpg" alt="Fused glass fridge magnets with kiwi, fern and New Zealand map images, laid out on a cutting mat" width="420" height="560" loading="lazy"><span class="cap"><span class="t">Kiwi &amp; New Zealand magnets</span><span class="k">Magnets</span></span></a></li>
+      <li data-cat="sculptural"><a href="images/gallery/s-blue-wave.jpg" data-title="Blue wave"><img src="images/gallery/thumbs/s-blue-wave.jpg" alt="Twisting blue and white glass form rising from a yellow-green base" width="560" height="523" loading="lazy"><span class="cap"><span class="t">Blue wave</span><span class="k">Sculpture</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-red-dichroic.jpg" data-title="Red with dichroic"><img src="images/gallery/thumbs/t-red-dichroic.jpg" alt="Red tile with pink and gold dichroic shards and flowers" width="540" height="560" loading="lazy"><span class="cap"><span class="t">Red with dichroic</span><span class="k">Tile</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-red-cluster.jpg" data-title="Red cluster"><img src="images/gallery/thumbs/p-red-cluster.jpg" alt="Clear pendant with a cluster of red, yellow and black frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Red cluster</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-black-teal.jpg" data-title="Black and teal"><img src="images/gallery/thumbs/p-black-teal.jpg" alt="Clear pendant with a black shard and teal stringer" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Black and teal</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-striped-bowl.jpg" data-title="Striped bowl"><img src="images/gallery/thumbs/d-striped-bowl.jpg" alt="Clear wavy bowl with yellow and red stripes and blue frit" width="560" height="501" loading="lazy"><span class="cap"><span class="t">Striped bowl</span><span class="k">Candle holder</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-long-frit.jpg" data-title="Red and green trail"><img src="images/gallery/thumbs/p-long-frit.jpg" alt="Long narrow pendant with a trail of red and green frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Red and green trail</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-orange.jpg" data-title="Orange and yellow"><img src="images/gallery/thumbs/t-orange.jpg" alt="Orange tile with yellow and black shapes, green dichroic and millefiori" width="560" height="519" loading="lazy"><span class="cap"><span class="t">Orange and yellow</span><span class="k">Tile</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-pink-stringer.jpg" data-title="Pink and black"><img src="images/gallery/thumbs/p-pink-stringer.jpg" alt="Pink and clear pendant with black and coloured stringer" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Pink and black</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-yellow-confetti.jpg" data-title="Yellow confetti"><img src="images/gallery/thumbs/p-yellow-confetti.jpg" alt="Clear pendant with a yellow shard and multicoloured frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Yellow confetti</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-striped-bowl-shells.jpg" data-title="Striped bowl in use"><img src="images/gallery/thumbs/d-striped-bowl-shells.jpg" alt="A striped bowl holding shells on a side table" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Striped bowl in use</span><span class="k">Candle holder</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-pastel.jpg" data-title="Soft pastels"><img src="images/gallery/thumbs/p-pastel.jpg" alt="Small clear pendant with soft pink, green and red accents" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Soft pastels</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-cobalt-pebble.jpg" data-title="Cobalt pebble"><img src="images/gallery/thumbs/p-cobalt-pebble.jpg" alt="Cobalt blue pebble pendant with white swirls" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Cobalt pebble</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-green-frit.jpg" data-title="Green frit"><img src="images/gallery/thumbs/t-green-frit.jpg" alt="White tile with green and blue frit and a small dichroic square" width="560" height="529" loading="lazy"><span class="cap"><span class="t">Green frit</span><span class="k">Tile</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-teal-bowl.jpg" data-title="Turquoise bowl"><img src="images/gallery/thumbs/d-teal-bowl.jpg" alt="Clear wavy bowl with turquoise stringer lines and dots" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Turquoise bowl</span><span class="k">Candle holder</span></span></a></li>
+      <li data-cat="sculptural"><a href="images/gallery/s-blue-wave-side.jpg" data-title="Blue wave, side view"><img src="images/gallery/thumbs/s-blue-wave-side.jpg" alt="The blue wave sculpture seen from the side" width="259" height="560" loading="lazy"><span class="cap"><span class="t">Blue wave, side view</span><span class="k">Sculpture</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-millefiori-blue.jpg" data-title="Millefiori and blue"><img src="images/gallery/thumbs/p-millefiori-blue.jpg" alt="Clear pendant with a millefiori flower and blue frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Millefiori and blue</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-confetti-stick.jpg" data-title="Confetti stick"><img src="images/gallery/thumbs/p-confetti-stick.jpg" alt="Long clear pendant with dots of red, yellow and blue" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Confetti stick</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-red-flame.jpg" data-title="Red flame"><img src="images/gallery/thumbs/p-red-flame.jpg" alt="Clear pendant with a red and yellow flame shape and frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Red flame</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-teal-lines.jpg" data-title="Turquoise lines"><img src="images/gallery/thumbs/d-teal-lines.jpg" alt="Clear square dish with turquoise stringer and dots" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Turquoise lines</span><span class="k">Dish</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-teal-millefiori.jpg" data-title="Teal millefiori"><img src="images/gallery/thumbs/t-teal-millefiori.jpg" alt="Teal tile with blue millefiori and a green dichroic accent" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Teal millefiori</span><span class="k">Tile</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-white-garden.jpg" data-title="White garden"><img src="images/gallery/thumbs/p-white-garden.jpg" alt="White pendant with a millefiori, blue flowers and a green base" width="560" height="560" loading="lazy"><span class="cap"><span class="t">White garden</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-millefiori-lines.jpg" data-title="Millefiori and lines"><img src="images/gallery/thumbs/p-millefiori-lines.jpg" alt="Clear pendant with a green millefiori and red and teal stringer" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Millefiori and lines</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-green-orange.jpg" data-title="Green and orange"><img src="images/gallery/thumbs/p-green-orange.jpg" alt="Green pendant with red and orange shapes" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Green and orange</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-shell-dish.jpg" data-title="Holding the beach"><img src="images/gallery/thumbs/d-shell-dish.jpg" alt="Clear square dish holding small shells and a sea urchin" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Holding the beach</span><span class="k">Dish</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-red-millefiori.jpg" data-title="Red millefiori"><img src="images/gallery/thumbs/p-red-millefiori.jpg" alt="Clear pendant with a red millefiori and orange frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Red millefiori</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-red-panel.jpg" data-title="Red with dichroic panel"><img src="images/gallery/thumbs/t-red-panel.jpg" alt="Red tile with a large dichroic panel and a white millefiori" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Red with dichroic panel</span><span class="k">Tile</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-violet-diamond.jpg" data-title="Violet diamond"><img src="images/gallery/thumbs/p-violet-diamond.jpg" alt="Clear diamond pendant with a dark violet centre and green frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Violet diamond</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-red-dish.jpg" data-title="Red with dichroic centre"><img src="images/gallery/thumbs/d-red-dish.jpg" alt="Small square red dish with a dichroic centre and loops of yellow stringer" width="560" height="494" loading="lazy"><span class="cap"><span class="t">Red with dichroic centre</span><span class="k">Dish</span></span></a></li>
+      <li data-cat="sculptural"><a href="images/gallery/s-black-curve.jpg" data-title="Black curve"><img src="images/gallery/thumbs/s-black-curve.jpg" alt="Glossy black glass form curving up from a green base" width="560" height="476" loading="lazy"><span class="cap"><span class="t">Black curve</span><span class="k">Sculpture</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-pink-flower.jpg" data-title="Pink flower"><img src="images/gallery/thumbs/p-pink-flower.jpg" alt="Clear pendant with a pink flower and teal stringer" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Pink flower</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-mint-block.jpg" data-title="Mint block"><img src="images/gallery/thumbs/p-mint-block.jpg" alt="Clear pendant with a mint green block and confetti frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Mint block</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="more"><a href="images/gallery/t-day-firing.jpg" data-title="A day&#x27;s firing"><img src="images/gallery/thumbs/t-day-firing.jpg" alt="Seven brightly coloured tiles laid out on a wooden table" width="560" height="560" loading="lazy"><span class="cap"><span class="t">A day&#x27;s firing</span><span class="k">Group</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-dichroic-triangle.jpg" data-title="Dichroic triangle"><img src="images/gallery/thumbs/p-dichroic-triangle.jpg" alt="Clear pendant with a dichroic triangle and orange frit" width="560" height="560" loading="lazy"><span class="cap"><span class="t">Dichroic triangle</span><span class="k">Pendant</span></span></a></li>
+      <li data-cat="candle"><a href="images/gallery/d-millefiori-dish.jpg" data-title="Millefiori dish"><img src="images/gallery/thumbs/d-millefiori-dish.jpg" alt="Grey dish set with five round millefiori flowers" width="509" height="560" loading="lazy"><span class="cap"><span class="t">Millefiori dish</span><span class="k">Dish</span></span></a></li>
+      <li data-cat="pendants"><a href="images/gallery/p-table.jpg" data-title="A table of pendants"><img src="images/gallery/thumbs/p-table.jpg" alt="A group of finished pendants laid out on a white table" width="560" height="560" loading="lazy"><span class="cap"><span class="t">A table of pendants</span><span class="k">Group</span></span></a></li>
+    </ul>
+
+    <div class="closing">
+      <span class="label">Behind every piece</span>
+      <h2>See how these were made</h2>
+      <p>Each piece starts as imported fusing glass, cut and ground by hand, and goes through the kiln up to five times. Find my work at local markets around Nelson, or get in touch about a commission.</p>
+      <div class="ctas">
+        <a class="btn primary" href="index.html#story">Follow a piece through the kiln</a>
+        <a class="btn ghost" href="index.html#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Glass Adventures · Nelson, New Zealand</span>
+    <span>Glass Adventures is a trading name of CoffeeTalk Consulting Limited</span>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Piece viewer">
+  <div class="v-inner">
+    <div class="v-top">
+      <span class="v-pos" id="v-pos"></span>
+      <button class="v-btn close" id="v-close" type="button">Close ✕</button>
+    </div>
+    <div class="v-stage">
+      <button class="v-btn" id="v-prev" type="button" aria-label="Previous piece">‹</button>
+      <figure><img id="v-img" src="" alt=""></figure>
+      <button class="v-btn" id="v-next" type="button" aria-label="Next piece">›</button>
+    </div>
+    <div>
+      <div class="v-cap"><strong id="v-title"></strong><span id="v-desc"></span></div>
+      <div class="v-nav-mobile">
+        <button class="v-btn" id="v-prev-m" type="button" aria-label="Previous piece">‹</button>
+        <button class="v-btn" id="v-next-m" type="button" aria-label="Next piece">›</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var wall=document.getElementById('wall');
+  var items=[].slice.call(wall.querySelectorAll('li'));
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var shown=document.getElementById('shown');
+  var current='all', visible=items.slice(), idx=0;
+
+  function applyFilter(cat){
+    current=cat;
+    visible=[];
+    items.forEach(function(li){
+      var on=(cat==='all'||li.getAttribute('data-cat')===cat);
+      li.hidden=!on;
+      if(on) visible.push(li);
+    });
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-filter')===cat?'true':'false');});
+    shown.textContent=visible.length;
+  }
+  var keys=chips.map(function(c){return c.getAttribute('data-filter');});
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var k=c.getAttribute('data-filter');
+    applyFilter(k);
+    try{history.replaceState(null,'',k==='all'?location.pathname+location.search:'#'+k);}catch(e){}
+  });});
+  function fromHash(){var h=(location.hash||'').replace('#','');applyFilter(keys.indexOf(h)>-1?h:'all');}
+  window.addEventListener('hashchange',fromHash);
+
+  var dlg=document.getElementById('viewer');
+  var vImg=document.getElementById('v-img'),vTitle=document.getElementById('v-title'),vDesc=document.getElementById('v-desc'),vPos=document.getElementById('v-pos');
+  function show(i){
+    idx=(i+visible.length)%visible.length;
+    var a=visible[idx].querySelector('a');
+    var img=a.querySelector('img');
+    vImg.src=a.getAttribute('href');
+    vImg.alt=img.alt;
+    vTitle.textContent=a.getAttribute('data-title');
+    vDesc.textContent=img.alt;
+    vPos.textContent=(idx+1)+' / '+visible.length;
+  }
+  if(typeof dlg.showModal==='function'){
+    items.forEach(function(li){
+      li.querySelector('a').addEventListener('click',function(e){
+        e.preventDefault();
+        show(visible.indexOf(li));
+        dlg.showModal();
+      });
+    });
+    ['v-prev','v-prev-m'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){show(idx-1);});});
+    ['v-next','v-next-m'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){show(idx+1);});});
+    document.getElementById('v-close').addEventListener('click',function(){dlg.close();});
+    dlg.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'){show(idx-1);}
+      else if(e.key==='ArrowRight'){show(idx+1);}
+    });
+    dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('v-inner')){dlg.close();}});
+    var sx=null;
+    dlg.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+    dlg.addEventListener('touchend',function(e){
+      if(sx===null)return;
+      var dx=e.changedTouches[0].clientX-sx; sx=null;
+      if(Math.abs(dx)>50){show(dx<0?idx+1:idx-1);}
+    });
+  }
+  fromHash();
+})();
+</script>
+</body>
+</html>

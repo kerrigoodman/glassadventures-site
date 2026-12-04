@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Available now · Glass Adventures</title>
+<meta name="description" content="Kiln-formed glass pieces available now from Glass Adventures in Nelson, New Zealand, each with its making photos, reel and firing count.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the studio shelf. Short intro with the live count, status filter, a grid of piece cards (cover, Available/Sold, reel, firings), and a piece viewer that steps through the making photos in order and plays the reel. */
+:root{
+  --bg:#eef1f2;
+  --surface:#ffffff;
+  --ink:#16232a;
+  --muted:#53646c;
+  --line:#d3dbde;
+  --accent:#0f6f86;
+  --accent-ink:#ffffff;
+  --glow:#d9821f;
+  --good:#2f7d4f;
+  --good-bg:#e3f1e8;
+  --sold:#7a4b16;
+  --sold-bg:#f6e6d2;
+  --viewer-bg:#0f1517;
+  --viewer-surface:#182226;
+  --viewer-ink:#eef2f3;
+  --viewer-muted:#a3b2b8;
+  --viewer-line:#2c3a40;
+  --font-display:"Young Serif", Georgia, "Times New Roman", serif;
+  --font-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --step-1:1.2rem; --step-3:clamp(1.8rem,4vw,2.4rem); --step-4:clamp(2.2rem,5.4vw,3.6rem);
+  --gutter:clamp(16px,4vw,40px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10181c; --surface:#18242a; --ink:#e8eef0; --muted:#9fb0b6; --line:#2a3a41;
+    --accent:#5cc2d8; --accent-ink:#0b1417; --glow:#f5b25e;
+    --good:#7fd1a0; --good-bg:#1c3527; --sold:#f2c08a; --sold-bg:#3a2a18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10181c; --surface:#18242a; --ink:#e8eef0; --muted:#9fb0b6; --line:#2a3a41;
+  --accent:#5cc2d8; --accent-ink:#0b1417; --glow:#f5b25e;
+  --good:#7fd1a0; --good-bg:#1c3527; --sold:#f2c08a; --sold-bg:#3a2a18;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:6px}
+.label{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;background:#ffffff;border-radius:10px;padding:4px 8px;text-decoration:none;line-height:0}
+.brand img{display:block;height:52px;width:auto;max-width:100%}
+.nav ul{display:flex;gap:6px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav ul a:hover{color:var(--accent)}
+.nav ul a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px);align-items:end;padding-block:clamp(36px,6vw,72px) clamp(24px,4vw,40px)}
+.intro > div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.intro h1{font-size:var(--step-4)}
+.intro p{color:var(--muted);font-size:var(--step-1);max-width:34em}
+.count{display:flex;flex-direction:column;gap:2px;justify-self:end;text-align:right}
+.count strong{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,8vw,5.5rem);line-height:1;color:var(--good);font-variant-numeric:tabular-nums}
+.updated{font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
+
+/* filters */
+.filters{border-block:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.filters .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:12px;align-items:center}
+.chip{font-family:var(--font-body);font-size:.92rem;font-weight:500;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip span{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed="true"] span{color:var(--accent-ink)}
+.chip:disabled{opacity:.5;cursor:default}
+
+/* piece cards */
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:28px 0 72px}
+.pc a{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s ease, transform .2s ease}
+.pc a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pc-img{position:relative;display:block;aspect-ratio:1/1;background:var(--bg)}
+.pc-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;top:10px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.pill.avail{left:10px;background:var(--good-bg);color:var(--good)}
+.pill.sold{left:10px;background:var(--sold-bg);color:var(--sold)}
+.pill.reel{right:10px;background:rgba(10,15,17,.78);color:#fff}
+.pc-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px}
+.pc-name{font-family:var(--font-display);font-size:1.2rem;line-height:1.2}
+.pc-meta{font-family:var(--font-mono);font-size:.74rem;color:var(--muted)}
+.pips{display:inline-flex;align-items:center;gap:5px}
+.pips i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);display:block}
+.pips i.on{background:var(--glow);border-color:var(--glow)}
+.pips b{font-family:var(--font-mono);font-weight:500;font-size:.78rem;margin-left:5px}
+.pc[data-status="sold"] .pc-img img{filter:saturate(.75)}
+@media (prefers-reduced-motion: reduce){.pc a{transition:none}.pc a:hover{transform:none}}
+
+.closing{border-top:1px solid var(--line);padding-block:clamp(40px,6vw,64px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.closing h2{font-size:var(--step-3)}
+.closing p{color:var(--muted);max-width:40em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--accent);font-family:var(--font-body);font-size:.95rem;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* piece viewer */
+dialog.viewer{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--viewer-bg);color:var(--viewer-ink)}
+dialog.viewer::backdrop{background:rgba(10,15,17,.6)}
+.v-wrap{height:100%;overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.v-top{display:flex;justify-content:flex-end;max-width:1180px;margin:0 auto 12px}
+.v-close{font-family:var(--font-body);font-size:1rem;border-radius:999px;padding:8px 16px;border:1.5px solid rgba(238,242,243,.35);background:transparent;color:var(--viewer-ink);cursor:pointer}
+.v-close:hover{border-color:var(--viewer-ink)}
+.v-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,48px);align-items:start}
+.v-media{display:flex;flex-direction:column;gap:12px;min-width:0}
+.v-tabs{display:flex;gap:8px}
+.v-tab{font-family:var(--font-body);font-size:.92rem;font-weight:500;border-radius:999px;padding:6px 14px;border:1.5px solid var(--viewer-line);background:transparent;color:var(--viewer-ink);cursor:pointer}
+.v-tab[aria-selected="true"]{background:var(--viewer-ink);color:var(--viewer-bg);border-color:var(--viewer-ink)}
+.v-stage{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.v-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.v-stage video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.v-stage.reel-mode{aspect-ratio:9/16;width:min(100%, calc(78vh * 9 / 16));margin-inline:auto}
+.v-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,15,17,.7);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.v-arrow.prev{left:10px}.v-arrow.next{right:10px}
+.v-arrow:disabled{opacity:.3;cursor:default}
+.v-cap{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;color:var(--viewer-muted);min-height:1.6em}
+.v-cap b{font-family:var(--font-mono);font-weight:500;font-size:.78rem;color:var(--viewer-ink);white-space:nowrap}
+.v-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.v-thumbs button{flex:none;width:68px;height:68px;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;background:#000;cursor:pointer;opacity:.65}
+.v-thumbs button[aria-current="true"]{border-color:var(--glow);opacity:1}
+.v-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.v-info{display:flex;flex-direction:column;gap:16px;min-width:0}
+.v-info h2{font-size:clamp(1.8rem,3.4vw,2.4rem)}
+.v-status{align-self:flex-start;position:static}
+.v-info .pips i{border-color:var(--viewer-line)}
+.v-info .pips b{color:var(--viewer-ink)}
+.v-story{color:var(--viewer-muted);white-space:pre-line}
+.v-cta{background:var(--viewer-surface);border:1px solid var(--viewer-line);border-left:4px solid var(--glow);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.v-cta p{color:var(--viewer-ink)}
+.v-cta .mail{font-family:var(--font-mono);font-size:.95rem;color:var(--glow);user-select:all;word-break:break-all}
+
+@media (max-width:1000px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .intro{grid-template-columns:1fr}
+  .count{justify-self:start;text-align:left}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pc-body{padding:12px}
+  .pc-name{font-size:1.05rem}
+  .pc-meta{display:none}
+  .brand img{height:40px}
+  .nav ul{gap:4px 14px}
+  .nav ul a{font-size:.9rem}
+  .v-grid{grid-template-columns:1fr}
+  .v-stage{aspect-ratio:1/1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="images/logo-header.png" alt="Glass Adventures home" width="680" height="128"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="collection.html" aria-current="page">Available now</a></li>
+        <li><a href="index.html#making">What I make</a></li>
+        <li><a href="index.html#story">The story</a></li>
+        <li><a href="index.html#kiln">The kiln</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="index.html#workshops">Workshops</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <div>
+      <span class="label">Available now · from my studio shelf</span>
+      <h1>Fresh from the kiln</h1>
+      <p>These are the pieces I have right now. Tap one to see how it was made: the photos from each stage, its reel, and how many times it went through the kiln. Pieces marked Sold have found their home.</p>
+      <p class="updated">Updated 4 December 2026</p>
+    </div>
+    <p class="count"><strong>20</strong><span class="label">pieces available</span></p>
+  </div>
+
+  <div class="filters">
+    <div class="wrap" role="group" aria-label="Show pieces">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span>20</span></button>
+      <button class="chip" type="button" data-filter="available" aria-pressed="false">Available <span>20</span></button>
+      <button class="chip" type="button" data-filter="sold" aria-pressed="false">Sold <span>0</span></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="shelf" id="shelf">
+        <li class="pc" data-status="available"><a href="#mapua-standing-tile" data-slug="mapua-standing-tile"><span class="pc-img"><img src="images/collection/thumbs/e1491aefc81826046bf5b17dadcc2e52.jpg" alt="Mapua Standing Tile" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Mapua Standing Tile</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#trinket-dish-double-with-black-base" data-slug="trinket-dish-double-with-black-base"><span class="pc-img"><img src="images/collection/thumbs/a668ad866a6a44491f51eb0ac54f83bc.jpg" alt="Trinket Dish Double with Black Base" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Trinket Dish Double with Black Base</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">2 making photos</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#fused-glass-christmas-trees-with-candle" data-slug="fused-glass-christmas-trees-with-candle"><span class="pc-img"><img src="images/collection/thumbs/4b9a3ff248d5313f7301d845486fcb65.jpg" alt="Fused Glass Christmas Trees with Candle" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Fused Glass Christmas Trees with Candle</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">2 making photos</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#fused-glass-christmas-tree" data-slug="fused-glass-christmas-tree"><span class="pc-img"><img src="images/collection/thumbs/3512e678624440299d4ffa4dbb999869.jpg" alt="Fused Glass Christmas Tree" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Fused Glass Christmas Tree</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">8 making photos</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#blue-pebbles-bowl" data-slug="blue-pebbles-bowl"><span class="pc-img"><img src="images/collection/thumbs/65ca3e0c1ff79453c83d84f93a7e21af.jpg" alt="Blue Pebbles bowl" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Blue Pebbles bowl</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#orange-gala-bowl" data-slug="orange-gala-bowl"><span class="pc-img"><img src="images/collection/thumbs/781e1f75ae0b657fe48664a2d511d32d.jpg" alt="Orange Gala Bowl" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Orange Gala Bowl</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#party-bowl" data-slug="party-bowl"><span class="pc-img"><img src="images/collection/thumbs/19c8d6be92a762a4efd365a042ed18e5.jpg" alt="Party Bowl" loading="lazy"><span class="pill avail">Available</span><span class="pill reel">▶ Reel</span></span><span class="pc-body"><span class="pc-name">Party Bowl</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">5 making photos · reel</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#red-blue-stiped-bowl" data-slug="red-blue-stiped-bowl"><span class="pc-img"><img src="images/collection/thumbs/9c361f4783f2d01d2d70e50852623dbf.jpg" alt="Red Blue Stiped Bowl" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Red Blue Stiped Bowl</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#kiln-fused-glass-necklace" data-slug="kiln-fused-glass-necklace"><span class="pc-img"><img src="images/collection/thumbs/486c1076cd74980b59dfbbb5d7d6d563.jpg" alt="Kiln Fused Glass Necklace" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Kiln Fused Glass Necklace</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">4 making photos</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#magnet-single" data-slug="magnet-single"><span class="pc-img"><img src="images/collection/thumbs/9cff493df18bbc741f8c6e0007e73da9.jpg" alt="Magnet - single" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Magnet - single</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#trinket-dish-single" data-slug="trinket-dish-single"><span class="pc-img"><img src="images/collection/thumbs/5d625402a39238e27feb55d818dff897.jpg" alt="Trinket Dish Single" loading="lazy"><span class="pill avail">Available</span><span class="pill reel">▶ Reel</span></span><span class="pc-body"><span class="pc-name">Trinket Dish Single</span><span class="pips" aria-label="3 firings"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><b>3 firings</b></span><span class="pc-meta">5 making photos · reel</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#ghost-plant" data-slug="ghost-plant"><span class="pc-img"><img src="images/collection/thumbs/d5de6515da46ae631cd3a0196e349963.jpg" alt="Ghost Plant" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Ghost Plant</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#waterfall-sm" data-slug="waterfall-sm"><span class="pc-img"><img src="images/collection/thumbs/36a62b90d5e7b634a25136cf7da898ab.jpg" alt="Waterfall sm" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Waterfall sm</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#sailboat" data-slug="sailboat"><span class="pc-img"><img src="images/collection/thumbs/1d1962080f3e7e677db410244518f66d.jpg" alt="Sailboat" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Sailboat</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#trinket-dish-double" data-slug="trinket-dish-double"><span class="pc-img"><img src="images/collection/thumbs/61d2dc63f04fe296d996fa67b81b92ca.jpg" alt="Trinket Dish Double" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Trinket Dish Double</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#pohutukawa-night" data-slug="pohutukawa-night"><span class="pc-img"><img src="images/collection/thumbs/1f313fdbe4e0e552b9863134f7b5bb02.jpg" alt="Pōhutukawa Night" loading="lazy"><span class="pill avail">Available</span><span class="pill reel">▶ Reel</span></span><span class="pc-body"><span class="pc-name">Pōhutukawa Night</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">7 making photos · reel</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#waterfall-lg" data-slug="waterfall-lg"><span class="pc-img"><img src="images/collection/thumbs/12de9b33b27a34a916cabe3d0decb374.jpg" alt="Waterfall lg" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Waterfall lg</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#sculptural-curve-weave" data-slug="sculptural-curve-weave"><span class="pc-img"><img src="images/collection/thumbs/6b94972fd770a58013c7cd51dd94ea5c.jpg" alt="Sculptural Curve/Weave" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Sculptural Curve/Weave</span><span class="pips" aria-label="3 firings"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><b>3 firings</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#rabbit-island-folded" data-slug="rabbit-island-folded"><span class="pc-img"><img src="images/collection/thumbs/f332bdcd6f18af8c2726ccfeaf56d021.jpg" alt="Rabbit Island, Folded" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Rabbit Island, Folded</span><span class="pips" aria-label="3 firings"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><b>3 firings</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="#blue-green-bowl" data-slug="blue-green-bowl"><span class="pc-img"><img src="images/collection/thumbs/2918ba113351ec5eeb94f605254718f0.jpg" alt="blue green bowl" loading="lazy"><span class="pill avail">Available</span><span class="pill reel">▶ Reel</span></span><span class="pc-body"><span class="pc-name">blue green bowl</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">5 making photos · reel</span></span></a></li>
+    </ul>
+
+    <div class="closing">
+      <span class="label">Seen something you like?</span>
+      <h2>Come and see it in the light</h2>
+      <p>Glass looks different in your hand than on a screen. Visit my stall at the Sunday market, or email me to ask about a piece or a commission.</p>
+      <div class="ctas">
+        <a class="btn primary" href="index.html#contact">Get in touch</a>
+        <a class="btn ghost" href="index.html#story">How it's made</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Glass Adventures · Nelson, New Zealand</span>
+    <span>Glass Adventures is a trading name of CoffeeTalk Consulting Limited</span>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="v-name">
+  <div class="v-wrap">
+    <div class="v-top"><button class="v-close" id="v-close" type="button">Close ✕</button></div>
+    <div class="v-grid">
+      <div class="v-media">
+        <div class="v-tabs" role="tablist" id="v-tabs">
+          <button class="v-tab" type="button" role="tab" id="tab-photos" aria-selected="true">Making photos</button>
+          <button class="v-tab" type="button" role="tab" id="tab-reel" aria-selected="false">▶ Watch the reel</button>
+        </div>
+        <div class="v-stage" id="v-stage">
+          <img id="v-img" src="" alt="">
+          <video id="v-video" controls playsinline preload="none" hidden></video>
+          <button class="v-arrow prev" id="v-prev" type="button" aria-label="Earlier photo">‹</button>
+          <button class="v-arrow next" id="v-next" type="button" aria-label="Later photo">›</button>
+        </div>
+        <div class="v-cap" id="v-cap"><span id="v-caption"></span><b id="v-step"></b></div>
+        <div class="v-thumbs" id="v-thumbs"></div>
+      </div>
+      <div class="v-info">
+        <span class="pill v-status" id="v-status"></span>
+        <h2 id="v-name"></h2>
+        <span id="v-firings"></span>
+        <p class="v-story" id="v-story"></p>
+        <div class="v-cta" id="v-cta"></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="pieces-data">[{"slug": "mapua-standing-tile", "name": "Mapua Standing Tile", "story": "", "firings": 1, "status": "available", "cover": "e1491aefc81826046bf5b17dadcc2e52", "photos": [{"id": "e1491aefc81826046bf5b17dadcc2e52", "caption": ""}], "reels": []}, {"slug": "trinket-dish-double-with-black-base", "name": "Trinket Dish Double with Black Base", "story": "", "firings": 2, "status": "available", "cover": "a668ad866a6a44491f51eb0ac54f83bc", "photos": [{"id": "5e6e824bddc28320d933d73379b38363", "caption": ""}, {"id": "a668ad866a6a44491f51eb0ac54f83bc", "caption": ""}], "reels": []}, {"slug": "fused-glass-christmas-trees-with-candle", "name": "Fused Glass Christmas Trees with Candle", "story": "", "firings": 1, "status": "available", "cover": "4b9a3ff248d5313f7301d845486fcb65", "photos": [{"id": "4b9a3ff248d5313f7301d845486fcb65", "caption": "Fused Glass Christmas Tree with Candle"}, {"id": "e59eb560a7fdaec233147fdccfd5193a", "caption": "Candle is detachable"}], "reels": []}, {"slug": "fused-glass-christmas-tree", "name": "Fused Glass Christmas Tree", "story": "", "firings": 1, "status": "available", "cover": "3512e678624440299d4ffa4dbb999869", "photos": [{"id": "3512e678624440299d4ffa4dbb999869", "caption": ""}, {"id": "dce85921aa4b40f84ac889c882d1f324", "caption": ""}, {"id": "3ef018c248110aa0c9403b21ab124fe9", "caption": ""}, {"id": "e8c7c31c007f7e84cad0dceebf5fa80f", "caption": ""}, {"id": "36b4123376ee9703f080e88ab22c5d75", "caption": ""}, {"id": "8c3178f0c2a50f3ea0a6f354031dafcf", "caption": ""}, {"id": "531f766cfb2c58bb933d51136f5a03d1", "caption": ""}, {"id": "baae325cfe1a7bf63f9f46d68925cbcc", "caption": ""}], "reels": []}, {"slug": "blue-pebbles-bowl", "name": "Blue Pebbles bowl", "story": "", "firings": 2, "status": "available", "cover": "65ca3e0c1ff79453c83d84f93a7e21af", "photos": [{"id": "65ca3e0c1ff79453c83d84f93a7e21af", "caption": ""}], "reels": []}, {"slug": "orange-gala-bowl", "name": "Orange Gala Bowl", "story": "", "firings": 2, "status": "available", "cover": "781e1f75ae0b657fe48664a2d511d32d", "photos": [{"id": "781e1f75ae0b657fe48664a2d511d32d", "caption": ""}], "reels": []}, {"slug": "party-bowl", "name": "Party Bowl", "story": "", "firings": 2, "status": "available", "cover": "19c8d6be92a762a4efd365a042ed18e5", "photos": [{"id": "2873d323452be3481622788b860152f8", "caption": ""}, {"id": "9a4e7b0431342d88bb0f788cd3c6a250", "caption": ""}, {"id": "2df639c17a7afc051ca275ce4af39d38", "caption": ""}, {"id": "8fa6784225c50fed04436aa98a96f1ac", "caption": ""}, {"id": "19c8d6be92a762a4efd365a042ed18e5", "caption": ""}], "reels": [{"id": "a01bd985d45e351725056bf63d4a0333", "title": "How this piece was made"}]}, {"slug": "red-blue-stiped-bowl", "name": "Red Blue Stiped Bowl", "story": "", "firings": 2, "status": "available", "cover": "9c361f4783f2d01d2d70e50852623dbf", "photos": [{"id": "9c361f4783f2d01d2d70e50852623dbf", "caption": ""}], "reels": []}, {"slug": "kiln-fused-glass-necklace", "name": "Kiln Fused Glass Necklace", "story": "", "firings": 1, "status": "available", "cover": "486c1076cd74980b59dfbbb5d7d6d563", "photos": [{"id": "486c1076cd74980b59dfbbb5d7d6d563", "caption": ""}, {"id": "a9b5ca1b32c4a03e7d25e9021b0f8816", "caption": ""}, {"id": "81b4a9606181514016fb37129e8f9ab5", "caption": ""}, {"id": "efd40e83bedafd9ba61e88daeb4d20ad", "caption": ""}], "reels": []}, {"slug": "magnet-single", "name": "Magnet - single", "story": "", "firings": 1, "status": "available", "cover": "9cff493df18bbc741f8c6e0007e73da9", "photos": [{"id": "9cff493df18bbc741f8c6e0007e73da9", "caption": ""}], "reels": []}, {"slug": "trinket-dish-single", "name": "Trinket Dish Single", "story": "", "firings": 3, "status": "available", "cover": "5d625402a39238e27feb55d818dff897", "photos": [{"id": "5d625402a39238e27feb55d818dff897", "caption": "Finished Piece"}, {"id": "747b6ca37434e6c765c11752f33e0831", "caption": ""}, {"id": "a2170019562102c1482c6b6bbb160922", "caption": ""}, {"id": "8134b6c277d50f0c9d95b3c368168c49", "caption": ""}, {"id": "2d7a0326ef4d82c9b1294d835c4aa41c", "caption": ""}], "reels": [{"id": "c738c7e3024af13e52c61022d1b7cf13", "title": "How this piece was made"}]}, {"slug": "ghost-plant", "name": "Ghost Plant", "story": "", "firings": 1, "status": "available", "cover": "d5de6515da46ae631cd3a0196e349963", "photos": [{"id": "d5de6515da46ae631cd3a0196e349963", "caption": ""}], "reels": []}, {"slug": "waterfall-sm", "name": "Waterfall sm", "story": "", "firings": 2, "status": "available", "cover": "36a62b90d5e7b634a25136cf7da898ab", "photos": [{"id": "36a62b90d5e7b634a25136cf7da898ab", "caption": ""}], "reels": []}, {"slug": "sailboat", "name": "Sailboat", "story": "", "firings": 1, "status": "available", "cover": "1d1962080f3e7e677db410244518f66d", "photos": [{"id": "1d1962080f3e7e677db410244518f66d", "caption": ""}], "reels": []}, {"slug": "trinket-dish-double", "name": "Trinket Dish Double", "story": "", "firings": 2, "status": "available", "cover": "61d2dc63f04fe296d996fa67b81b92ca", "photos": [{"id": "61d2dc63f04fe296d996fa67b81b92ca", "caption": ""}], "reels": []}, {"slug": "pohutukawa-night", "name": "Pōhutukawa Night", "story": "A little garden after dark. Pōhutukawa-red blooms and lime-green stems grow out of a starry black sky, with a golden millefiori moon above and tiny millefiori flowers in among the leaves. I built it up from layers of COE 90 glass frit, powder, stringer and millefiori, contour-fused it so the texture stays raised, then slumped it into a soft wave. It's made to hold rings, earrings or small treasures on a dresser, or to stand upright on display. Every piece is handmade in my kiln in Redwood Valley", "firings": 2, "status": "available", "cover": "1f313fdbe4e0e552b9863134f7b5bb02", "photos": [{"id": "1f313fdbe4e0e552b9863134f7b5bb02", "caption": ""}, {"id": "77bfb8c75ff9806e2010c21edca06db1", "caption": "Frit and Stringer applied to glass"}, {"id": "cbd615963ec7a0edd1450fc5f9c188ff", "caption": "Ready to Slump"}, {"id": "84c106aa19a81685620d228e794ea415", "caption": "Ready to Fire to Contour Fuse"}, {"id": "19238f08ba85d85381270922c92dd42f", "caption": "Contour fuse achieved"}, {"id": "b7e3d916cb476c1d8d2721a5e5905775", "caption": "Lovely curve"}, {"id": "e6e90d58ffa979fef0e36b3b5019ab48", "caption": ""}], "reels": [{"id": "7331a01e2f93409a9ca174812a802165", "title": "How this piece was made"}]}, {"slug": "waterfall-lg", "name": "Waterfall lg", "story": "", "firings": 2, "status": "available", "cover": "12de9b33b27a34a916cabe3d0decb374", "photos": [{"id": "12de9b33b27a34a916cabe3d0decb374", "caption": ""}], "reels": []}, {"slug": "sculptural-curve-weave", "name": "Sculptural Curve/Weave", "story": "", "firings": 3, "status": "available", "cover": "6b94972fd770a58013c7cd51dd94ea5c", "photos": [{"id": "6b94972fd770a58013c7cd51dd94ea5c", "caption": ""}], "reels": []}, {"slug": "rabbit-island-folded", "name": "Rabbit Island, Folded", "story": "It started with a photograph I took on a winter afternoon at Rabbit Island: my grandson at the water's edge, trees behind him, the sand rippled by the tide.\n\nIn the first firing, I fused that image onto the glass. In the second, I full fused it to another layer of 3mm Spectrum glass, which gives the piece its depth and strength. The third firing slumped it into its soft fold, so the shoreline now bends a little, the way a memory does.\n\nOne photograph, three firings, one winter's day on the islan", "firings": 3, "status": "available", "cover": "f332bdcd6f18af8c2726ccfeaf56d021", "photos": [{"id": "f332bdcd6f18af8c2726ccfeaf56d021", "caption": ""}], "reels": []}, {"slug": "blue-green-bowl", "name": "blue green bowl", "story": "", "firings": 2, "status": "available", "cover": "2918ba113351ec5eeb94f605254718f0", "photos": [{"id": "2918ba113351ec5eeb94f605254718f0", "caption": "Final Piece"}, {"id": "7ee79366e1d14d2969f7ad5456ee4120", "caption": "Cut Glass Strips and ready to full fuse"}, {"id": "9161c06320b2311815f65886b069d89d", "caption": "Full fuse finished and ready to slump"}, {"id": "1a04f6e89299ff55ecb38179bf56aac3", "caption": "Onto the slumping mold for firing"}, {"id": "e205cf36a5d2ceac327f605053486aa6", "caption": "Slumped - ready to go"}], "reels": [{"id": "d7fd3f68dbe1bcdfde223e4096b89503", "title": "How this bowl was made"}]}]</script>
+<script>
+(function(){
+  var data=[];
+  try{data=JSON.parse(document.getElementById('pieces-data').textContent);}catch(e){}
+  var bySlug={};data.forEach(function(p){bySlug[p.slug]=p;});
+  var shelf=document.getElementById('shelf');
+  var cards=[].slice.call(shelf.querySelectorAll('.pc'));
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  chips.forEach(function(c){
+    if(c.querySelector('span').textContent==='0'&&c.getAttribute('data-filter')!=='all')c.disabled=true;
+    c.addEventListener('click',function(){
+      var f=c.getAttribute('data-filter');
+      cards.forEach(function(li){li.hidden=!(f==='all'||li.getAttribute('data-status')===f);});
+      chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
+    });
+  });
+
+  var dlg=document.getElementById('viewer');
+  if(typeof dlg.showModal!=='function')return;
+  var $=function(id){return document.getElementById(id);};
+  var cur=null,i=0,mode='photos';
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function pipsHtml(n){var h='<span class="pips" aria-label="'+n+' firing'+(n===1?'':'s')+'">';for(var k=0;k<5;k++)h+='<i'+(k<n?' class="on"':'')+'></i>';return h+'<b>'+n+' firing'+(n===1?'':'s')+'</b></span>';}
+  function showPhoto(k){
+    i=Math.max(0,Math.min(k,cur.photos.length-1));
+    var ph=cur.photos[i];
+    $('v-img').src='images/collection/'+ph.id+'.jpg';
+    $('v-img').alt=cur.name+', photo '+(i+1)+' of '+cur.photos.length+(ph.caption?': '+ph.caption:'');
+    $('v-caption').textContent=ph.caption||'';
+    $('v-step').textContent=cur.photos.length>1?(i+1)+' / '+cur.photos.length:'';
+    $('v-prev').disabled=i===0;$('v-next').disabled=i===cur.photos.length-1;
+    [].forEach.call($('v-thumbs').children,function(b,n){b.setAttribute('aria-current',n===i?'true':'false');});
+  }
+  function setMode(m){
+    mode=m;var v=$('v-video');
+    var reel=m==='reel';
+    $('tab-photos').setAttribute('aria-selected',reel?'false':'true');
+    $('tab-reel').setAttribute('aria-selected',reel?'true':'false');
+    $('v-img').hidden=reel;v.hidden=!reel;
+    $('v-prev').hidden=reel||cur.photos.length<2;$('v-next').hidden=reel||cur.photos.length<2;
+    $('v-thumbs').hidden=reel||cur.photos.length<2;
+    $('v-cap').hidden=reel;
+    $('v-stage').classList.toggle('reel-mode',reel);
+    if(reel){
+      var r=cur.reels[0];
+      if(v.getAttribute('data-id')!==r.id){v.setAttribute('data-id',r.id);v.poster='reels/'+r.id+'.jpg';v.src='reels/'+r.id+'.mp4';}
+    }else{try{v.pause();}catch(e){}}
+  }
+  function open(slug,push){
+    var p=bySlug[slug];if(!p)return;
+    cur=p;
+    $('v-name').textContent=p.name;
+    var st=$('v-status');st.className='pill v-status '+(p.status==='available'?'avail':'sold');st.textContent=p.status==='available'?'Available':'Sold';
+    $('v-firings').innerHTML=pipsHtml(p.firings);
+    $('v-story').textContent=p.story||'';$('v-story').hidden=!p.story;
+    $('v-cta').innerHTML=p.status==='available'
+      ?'<p>Come and see it at my Sunday market stall, or email me to ask about it.</p><span class="mail">kerri@glassadventures.art</span>'
+      :'<p>This piece has found its home. I\'m always happy to talk about something similar as a commission.</p><span class="mail">kerri@glassadventures.art</span>';
+    $('v-thumbs').innerHTML=p.photos.map(function(ph,n){return '<button type="button" aria-label="Photo '+(n+1)+(ph.caption?': '+esc(ph.caption):'')+'"><img src="images/collection/thumbs/'+ph.id+'.jpg" alt="" loading="lazy"></button>';}).join('');
+    [].forEach.call($('v-thumbs').children,function(b,n){b.addEventListener('click',function(){showPhoto(n);});});
+    $('v-tabs').hidden=!p.reels.length;
+    var v=$('v-video');v.removeAttribute('src');v.removeAttribute('data-id');v.load();
+    showPhoto(0);setMode('photos');
+    if(!dlg.open)dlg.showModal();
+    if(push!==false){try{history.replaceState(null,'','#'+slug);}catch(e){}}
+  }
+  function close(){if(dlg.open)dlg.close();}
+  dlg.addEventListener('close',function(){try{$('v-video').pause();}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}});
+  cards.forEach(function(li){li.querySelector('a').addEventListener('click',function(e){e.preventDefault();open(this.getAttribute('data-slug'));});});
+  $('v-close').addEventListener('click',close);
+  $('v-prev').addEventListener('click',function(){showPhoto(i-1);});
+  $('v-next').addEventListener('click',function(){showPhoto(i+1);});
+  $('tab-photos').addEventListener('click',function(){setMode('photos');});
+  $('tab-reel').addEventListener('click',function(){setMode('reel');});
+  dlg.addEventListener('keydown',function(e){if(mode!=='photos')return;if(e.key==='ArrowLeft')showPhoto(i-1);else if(e.key==='ArrowRight')showPhoto(i+1);});
+  var sx=null;
+  $('v-stage').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  $('v-stage').addEventListener('touchend',function(e){if(sx===null||mode!=='photos')return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)showPhoto(dx<0?i+1:i-1);});
+  function fromHash(){var h=decodeURIComponent((location.hash||'').slice(1));if(bySlug[h])open(h,false);else close();}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

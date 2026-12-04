@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glass Adventures</title>
+<meta name="description" content="The story of kiln-formed glass: necklaces, fridge magnets, candle holders, trinket dishes and sculptural glass, hand-cut from imported fusing glass and fired up to five times in Nelson, New Zealand.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a story told in firing order. Hero, what I make (four kinds of work with their firing counts), one candle holder through three firings (drag-to-fire before/after at the centre), the sculptural curve in six frames, a dark kiln band with the firing curve, imported materials, why no two are alike, gallery preview, workshops, contact. */
+:root{
+  --bg:#eef1f2;         /* cool kiln-shelf grey */
+  --surface:#ffffff;
+  --ink:#16232a;
+  --muted:#53646c;
+  --line:#d3dbde;
+  --accent:#0f6f86;     /* deep teal glass */
+  --accent-ink:#ffffff;
+  --glow:#d9821f;       /* kiln amber on light grounds */
+  --kiln-bg:#141a1d;    /* inside the kiln: a dark band in both themes */
+  --kiln-surface:#1d262a;
+  --kiln-ink:#eef2f3;
+  --kiln-muted:#a3b2b8;
+  --kiln-line:#34434a;
+  --kiln-glow:#f5a948;
+  --good:#2f7d4f;
+  --good-bg:#e3f1e8;
+  --sold:#7a4b16;
+  --sold-bg:#f6e6d2;
+  --font-display:"Young Serif", Georgia, "Times New Roman", serif;
+  --font-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --step-0:1rem; --step-1:1.2rem; --step-2:1.5rem; --step-3:clamp(1.8rem,4vw,2.4rem); --step-4:clamp(2.4rem,6.4vw,4.2rem);
+  --gutter:clamp(16px,4vw,40px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10181c; --surface:#18242a; --ink:#e8eef0; --muted:#9fb0b6; --line:#2a3a41;
+    --accent:#5cc2d8; --accent-ink:#0b1417; --glow:#f5b25e;
+    --kiln-bg:#0a0f11; --kiln-surface:#141c20; --kiln-line:#2a383e;
+    --good:#7fd1a0; --good-bg:#1c3527; --sold:#f2c08a; --sold-bg:#3a2a18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10181c; --surface:#18242a; --ink:#e8eef0; --muted:#9fb0b6; --line:#2a3a41;
+  --accent:#5cc2d8; --accent-ink:#0b1417; --glow:#f5b25e;
+  --kiln-bg:#0a0f11; --kiln-surface:#141c20; --kiln-line:#2a383e;
+  --good:#7fd1a0; --good-bg:#1c3527; --sold:#f2c08a; --sold-bg:#3a2a18;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:4px}
+.label{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prose{display:flex;flex-direction:column;gap:14px;max-width:36em}
+.prose p{color:var(--muted)}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;background:#ffffff;border-radius:10px;padding:4px 8px;text-decoration:none;line-height:0}
+.brand img{display:block;height:52px;width:auto;max-width:100%}
+.nav ul{display:flex;gap:6px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav ul a:hover{color:var(--accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(40px,7vw,84px)}
+.hero > div{min-width:0}
+.hero h1{font-size:var(--step-4);margin-block:14px 22px}
+.hero h1 span{display:block}
+.hero h1 span:last-child{color:var(--glow)}
+.hero .lede{font-size:var(--step-1);color:var(--muted);max-width:32em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--accent);font-family:var(--font-body);font-size:.95rem;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.hero figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.hero figure img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:20px;box-shadow:0 24px 50px -24px rgba(22,35,42,.45)}
+figcaption{font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
+
+/* sections */
+section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(32px,5vw,52px);max-width:40em}
+.sec-head h2{font-size:var(--step-3)}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+
+/* firing pips */
+.pips{display:flex;align-items:center;gap:6px}
+.pips i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line);display:block}
+.pips i.on{background:var(--glow);border-color:var(--glow)}
+.pips i.maybe{border-color:var(--glow);background:color-mix(in srgb,var(--glow) 25%,transparent)}
+.pips b{font-family:var(--font-mono);font-weight:500;font-size:.82rem;color:var(--ink);margin-left:6px}
+
+/* fresh from the kiln (built from the inventory) */
+.fresh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.pc a{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s ease, transform .2s ease}
+.pc a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pc-img{position:relative;display:block;aspect-ratio:1/1;background:var(--bg)}
+.pc-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;top:10px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.pill.avail{left:10px;background:var(--good-bg);color:var(--good)}
+.pill.sold{left:10px;background:var(--sold-bg);color:var(--sold)}
+.pill.reel{right:10px;background:rgba(10,15,17,.78);color:#fff}
+.pc-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px}
+.pc-name{font-family:var(--font-display);font-size:1.2rem;line-height:1.2}
+.pc-meta{font-family:var(--font-mono);font-size:.74rem;color:var(--muted)}
+.pc .pips i{width:10px;height:10px}
+.pc .pips b{font-size:.78rem}
+.fresh-more{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.fresh-more p{color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion: reduce){.pc a{transition:none}.pc a:hover{transform:none}}
+@media (max-width:960px){.fresh{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:720px){.pc-body{padding:12px}.pc-name{font-size:1.05rem}.pc-meta{display:none}}
+
+/* what I make */
+.makes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.make{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.make img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.make .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.make h3{font-size:1.3rem}
+.make p{color:var(--muted);font-size:.95rem}
+.make .more{margin-top:auto;font-weight:600;font-size:.92rem;color:var(--accent)}
+.make:hover{border-color:var(--accent)}
+.make-note{margin-top:24px;font-family:var(--font-mono);font-size:.82rem;color:var(--muted);display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}
+.make-note .pips{display:inline-flex}
+
+/* tally */
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tally span{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.04em;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+.tally span.on{border-color:var(--glow);color:var(--ink)}
+.tally span.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--glow);margin-right:7px;vertical-align:1px}
+
+/* story chapters */
+.chapters{display:flex;flex-direction:column;gap:clamp(48px,7vw,88px);list-style:none;margin:0;padding:0}
+.chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.chapter:nth-child(even) .ch-media{order:2}
+.ch-text{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ch-num{font-family:var(--font-mono);font-size:.82rem;color:var(--accent);letter-spacing:.06em}
+.ch-text h3{font-size:var(--step-2)}
+.ch-text p{color:var(--muted);max-width:30em}
+.ch-text .fact{font-family:var(--font-mono);font-size:.82rem;color:var(--ink);border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.ch-media{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ch-media > img{display:block;width:100%;height:auto;border-radius:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;overflow:hidden;background:var(--glow)}
+.pair figure{margin:0;position:relative}
+.pair img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+
+/* before / after fuse */
+.fuse{position:relative;width:100%;max-width:100%;aspect-ratio:1100/1060;border-radius:14px;overflow:hidden;background:var(--line);--pos:50%}
+.fuse img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.fuse .after{clip-path:inset(0 0 0 var(--pos))}
+.fuse .split{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--kiln-glow);box-shadow:0 0 14px 2px var(--kiln-glow);pointer-events:none}
+.tag{position:absolute;top:12px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:rgba(10,15,17,.72);color:#eef2f3;pointer-events:none}
+.tag.l{left:12px}
+.tag.r{right:12px}
+.fuse-control{display:flex;flex-direction:column;gap:6px}
+.fuse-control label{font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
+.fuse-control input{width:100%;accent-color:var(--glow);margin:0}
+
+/* the curve */
+.curve-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:c}
+.curve-steps li{display:flex;flex-direction:column;gap:8px;min-width:0;counter-increment:c}
+.curve-steps img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+.curve-steps strong{font-weight:600;font-size:.98rem;line-height:1.3}
+.curve-steps strong::before{content:counter(c,decimal-leading-zero) " ";font-family:var(--font-mono);font-size:.78rem;color:var(--accent);font-weight:500}
+.curve-steps span{color:var(--muted);font-size:.9rem;line-height:1.45}
+.curve-foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+
+/* kiln band */
+.kiln{background:var(--kiln-bg);color:var(--kiln-ink);border-top:0}
+.kiln .label{color:var(--kiln-muted)}
+.kiln .sec-head p,.kiln .prose p{color:var(--kiln-muted)}
+.kiln-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(24px,4vw,48px);align-items:start}
+.kiln-grid > *{min-width:0}
+.curve{background:var(--kiln-surface);border:1px solid var(--kiln-line);border-radius:16px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:18px}
+.curve-scroll{overflow-x:auto}
+.curve svg{display:block;width:100%;min-width:520px;height:auto}
+.curve svg text{font-family:var(--font-mono);font-size:11px;fill:var(--kiln-muted)}
+.curve svg .num{font-size:11px;font-weight:500;fill:var(--kiln-bg)}
+.curve-key{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 20px;counter-reset:k}
+.curve-key li{counter-increment:k;display:grid;grid-template-columns:24px 1fr;gap:2px 10px;font-size:.92rem;color:var(--kiln-muted)}
+.curve-key li::before{content:counter(k);grid-row:span 2;width:22px;height:22px;border-radius:50%;background:var(--kiln-glow);color:var(--kiln-bg);font-family:var(--font-mono);font-size:.75rem;font-weight:500;display:grid;place-items:center}
+.curve-key strong{color:var(--kiln-ink);font-weight:600}
+.curve-note{font-family:var(--font-mono);font-size:.75rem;color:var(--kiln-muted)}
+.kiln-side{display:flex;flex-direction:column;gap:28px}
+.kiln-side .prose h3{font-size:var(--step-2);color:var(--kiln-ink)}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.layers figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.layers img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.kiln figcaption{color:var(--kiln-muted)}
+
+/* materials */
+.materials{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.mat{grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.mat.wide{grid-column:span 3}
+.mat img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.mat.wide img{aspect-ratio:16/9}
+.mat .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mat h3{font-size:1.3rem}
+.mat .term{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);letter-spacing:.02em}
+.mat p{color:var(--muted);font-size:.95rem}
+.mat .origin{font-family:var(--font-mono);font-size:.78rem;color:var(--ink);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+
+/* why unique */
+.unique{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:start}
+.unique > *{min-width:0}
+.reasons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+.reasons li{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--glow);padding-top:14px}
+.reasons strong{font-family:var(--font-display);font-weight:400;font-size:1.25rem}
+.reasons span{color:var(--muted);font-size:.95rem}
+
+/* gallery preview */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.gallery figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:var(--surface)}
+.gallery-more{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.gallery-note{color:var(--muted);max-width:44em}
+
+/* workshops */
+.ws{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:start}
+.ws > div{min-width:0;display:flex;flex-direction:column;gap:16px}
+.ws ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--glow);border-radius:10px;padding:18px 20px;color:var(--ink)}
+
+/* contact */
+.contact{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.contact > *{max-width:40em}
+.contact h2{font-size:var(--step-3)}
+.email-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.email{font-family:var(--font-mono);font-size:var(--step-1);user-select:all;word-break:break-all}
+#copy-status{font-size:.9rem;color:var(--muted);min-height:1.4em}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .makes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .curve-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .materials{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mat,.mat.wide{grid-column:span 1}
+  .mat.wide img{aspect-ratio:4/3}
+  .mat:last-child{grid-column:1 / -1}
+  .kiln-grid,.unique{grid-template-columns:1fr}
+  .kiln-side{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+}
+@media (max-width:720px){
+  .hero,.ws,.chapter{grid-template-columns:1fr}
+  .chapter:nth-child(even) .ch-media{order:0}
+  .hero figure{max-width:420px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .curve-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reasons{grid-template-columns:1fr}
+  .kiln-side{display:flex}
+  .brand img{height:40px}
+  .nav ul{gap:4px 14px}
+  .nav ul a{font-size:.9rem}
+}
+@media (max-width:520px){
+  .makes{grid-template-columns:1fr}
+  .materials{grid-template-columns:1fr}
+  .mat:last-child{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="images/logo-header.png" alt="Glass Adventures" width="680" height="128"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="collection.html">Available now</a></li>
+        <li><a href="#making">What I make</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#kiln">The kiln</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="#workshops">Workshops</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="label">Kiln-formed glass · Nelson, New Zealand</span>
+      <h1><span>Cut by hand.</span><span>Fired up to five times.</span><span>Never made twice.</span></h1>
+      <p class="lede">Glass Adventures is my fused glass studio in Nelson. Every piece starts as imported fusing glass, cut and ground by hand, then goes through the kiln as many as five times, each firing taking up to 24 hours. This is the story of how they're made, and why no two ever come out the same.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#story">Follow a piece through the kiln</a>
+        <a class="btn ghost" href="collection.html">See what's available</a>
+      </div>
+    </div>
+    <figure>
+      <img src="images/hero-autumn-dish.jpg" alt="A slumped fused glass dish with autumn trees in red, orange and violet under a blue sky, standing on an easel in sunlight" width="1200" height="1200">
+      <figcaption>The autumn trees dish, finished and in the sun.</figcaption>
+    </figure>
+  </div>
+
+  <section id="fresh">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Available now</span>
+        <h2>Fresh from the kiln</h2>
+        <p>The newest pieces on my studio shelf. Tap one to see the photos from each stage of making it, and its reel.</p>
+      </div>
+      <ul class="fresh">
+      <!-- COLLECTION:START -->
+        <li class="pc" data-status="available"><a href="collection.html#mapua-standing-tile" data-slug="mapua-standing-tile"><span class="pc-img"><img src="images/collection/thumbs/e1491aefc81826046bf5b17dadcc2e52.jpg" alt="Mapua Standing Tile" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Mapua Standing Tile</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">1 making photo</span></span></a></li>
+        <li class="pc" data-status="available"><a href="collection.html#trinket-dish-double-with-black-base" data-slug="trinket-dish-double-with-black-base"><span class="pc-img"><img src="images/collection/thumbs/a668ad866a6a44491f51eb0ac54f83bc.jpg" alt="Trinket Dish Double with Black Base" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Trinket Dish Double with Black Base</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">2 making photos</span></span></a></li>
+        <li class="pc" data-status="available"><a href="collection.html#fused-glass-christmas-trees-with-candle" data-slug="fused-glass-christmas-trees-with-candle"><span class="pc-img"><img src="images/collection/thumbs/4b9a3ff248d5313f7301d845486fcb65.jpg" alt="Fused Glass Christmas Trees with Candle" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Fused Glass Christmas Trees with Candle</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">2 making photos</span></span></a></li>
+        <li class="pc" data-status="available"><a href="collection.html#fused-glass-christmas-tree" data-slug="fused-glass-christmas-tree"><span class="pc-img"><img src="images/collection/thumbs/3512e678624440299d4ffa4dbb999869.jpg" alt="Fused Glass Christmas Tree" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Fused Glass Christmas Tree</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">8 making photos</span></span></a></li>
+      <!-- COLLECTION:END -->
+      </ul>
+      <div class="fresh-more">
+        <a class="btn primary" href="collection.html">See all 20 available pieces</a>
+        <p>Find them at my Sunday market stall, or email to ask about one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="making">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">What I make</span>
+        <h2>Four kinds of work, each with its own journey through the kiln</h2>
+        <p>The more a piece is shaped, the more times it goes back into the kiln. Each firing is a full heat-and-cool cycle that can take up to 24 hours.</p>
+      </div>
+      <div class="makes">
+        <a class="make" href="gallery.html#pendants">
+          <img src="images/collection/thumbs/486c1076cd74980b59dfbbb5d7d6d563.jpg" alt="Kiln Fused Glass Necklace" width="640" height="457" loading="lazy">
+          <div class="body">
+            <h3>Necklaces &amp; pendants</h3>
+            <div class="pips" aria-label="1 to 2 firings"><i class="on"></i><i class="maybe"></i><i></i><i></i><i></i><b>1–2 firings</b></div>
+            <p>Small, layered pieces with dichroic, millefiori and frit, finished with a bail and cord.</p>
+            <span class="more">See necklaces →</span>
+          </div>
+        </a>
+        <a class="make" href="gallery.html#magnets">
+          <img src="images/collection/thumbs/9cff493df18bbc741f8c6e0007e73da9.jpg" alt="Magnet - single" width="480" height="640" loading="lazy">
+          <div class="body">
+            <h3>Fridge magnets</h3>
+            <div class="pips" aria-label="1 to 3 firings"><i class="on"></i><i class="maybe"></i><i class="maybe"></i><i></i><i></i><b>1–3 firings</b></div>
+            <p>Little glass tiles with kiwi, fern and New Zealand images, made to brighten a fridge or a whiteboard.</p>
+            <span class="more">See magnets →</span>
+          </div>
+        </a>
+        <a class="make" href="gallery.html#candle">
+          <img src="images/collection/thumbs/5d625402a39238e27feb55d818dff897.jpg" alt="Trinket Dish Single" width="637" height="640" loading="lazy">
+          <div class="body">
+            <h3>Candle holders &amp; trinket dishes</h3>
+            <div class="pips" aria-label="3 firings"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><b>3 firings</b></div>
+            <p>Images, stringer and frit fused flat, then draped or slumped into shape.</p>
+            <span class="more">See candle holders →</span>
+          </div>
+        </a>
+        <a class="make" href="gallery.html#sculptural">
+          <img src="images/collection/thumbs/6b94972fd770a58013c7cd51dd94ea5c.jpg" alt="Sculptural Curve/Weave" width="640" height="640" loading="lazy">
+          <div class="body">
+            <h3>Sculptural glass</h3>
+            <div class="pips" aria-label="4 to 5 firings"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="maybe"></i><b>4–5 firings</b></div>
+            <p>Waterfalls and curves: glass shaped, fused and draped again and again until it stands on its own.</p>
+            <span class="more">See sculptural glass →</span>
+          </div>
+        </a>
+      </div>
+      <p class="make-note"><span class="pips" aria-hidden="true"><i class="on"></i></span><span>One firing</span><span class="pips" aria-hidden="true"><i class="maybe"></i></span><span>Sometimes needed</span><span>Each firing: up to 24 hours from heat to cool</span></p>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">The story of a piece</span>
+        <h2>A candle holder, from the bench to the light</h2>
+        <p>Here's the journey of the Mapua heron candle holder: hand work at the bench, then three firings of up to 24 hours each. Photographed in my studio.</p>
+      </div>
+      <ol class="chapters">
+        <li class="chapter">
+          <figure class="ch-media">
+            <img src="images/story-1-build.jpg" alt="Working at the studio bench wearing a dust mask, with jars of frit, a stencil and strips of coloured glass" width="1200" height="912" loading="lazy">
+            <figcaption>At the bench. Frit and glass dust mean a mask goes on.</figcaption>
+          </figure>
+          <div class="ch-text">
+            <span class="ch-num">Stage 01 · Before any firing</span>
+            <h3>Cut, grind and build</h3>
+            <p>Every piece starts long before the kiln. I design it, then score and snap each piece of glass by hand. Edges are ground smooth so they fit together and fuse cleanly.</p>
+            <p>Then the piece is built layer by layer on its base glass: sheet glass, stringer, frit and millefiori, placed one at a time.</p>
+            <div class="tally" aria-label="No firings yet"><span>Firing 1</span><span>Firing 2</span><span>Firing 3</span></div>
+          </div>
+        </li>
+
+        <li class="chapter">
+          <figure class="ch-media">
+            <img src="images/story-2-image.jpg" alt="A Mapua heron image on a fused base, set on clear glass with two blue stringers laid ready for the next firing" width="1059" height="1100" loading="lazy">
+            <figcaption>The Mapua heron image on its base, ready for the next layer.</figcaption>
+          </figure>
+          <div class="ch-text">
+            <span class="ch-num">Stage 02 · Firing 1</span>
+            <h3>Fuse the image to the glass</h3>
+            <p>The first firing fuses the image onto the base glass so they become one piece. The kiln climbs slowly to fusing heat, holds, then cools slowly. One firing can take up to 24 hours.</p>
+            <p>When it comes out, I check the piece and plan the next layer: where the lines go and where the colour should gather.</p>
+            <div class="tally" aria-label="Firing 1 done"><span class="on">Firing 1</span><span>Firing 2</span><span>Firing 3</span></div>
+          </div>
+        </li>
+
+        <li class="chapter">
+          <div class="ch-media">
+            <div class="fuse" id="fuse">
+              <img src="images/story-2-before-fuse.jpg" alt="Sharp, angular chips of red, amber and violet glass and thin stringer trunks laid on the panel before firing" width="1100" height="1060" loading="lazy">
+              <img class="after" src="images/story-3-after-fuse.jpg" alt="The same panel after firing, with the chips melted into rounded dots of colour and the trunks fused into fine lines" width="1100" height="1060" loading="lazy">
+              <span class="split" aria-hidden="true"></span>
+              <span class="tag l" aria-hidden="true">Before firing</span>
+              <span class="tag r" aria-hidden="true">After firing</span>
+            </div>
+            <div class="fuse-control">
+              <label for="fuse-range">Drag to fire the kiln</label>
+              <input type="range" id="fuse-range" min="0" max="100" value="50" aria-label="Compare a panel before and after firing">
+            </div>
+          </div>
+          <div class="ch-text">
+            <span class="ch-num">Stage 03 · Firing 2</span>
+            <h3>Add stringer and frit, then fire again</h3>
+            <p>Next come the details: fine stringer for lines and frit for colour and speckles. Then the piece goes back into the kiln for a second full firing to around 800 °C.</p>
+            <p>You can see what the heat does on this autumn trees panel. Sharp chips go in and soft, rounded dots of colour come out. I can plan where each piece goes, but the kiln decides its final shape.</p>
+            <div class="tally" aria-label="Firing 2 done"><span class="on">Firing 1</span><span class="on">Firing 2</span><span>Firing 3</span></div>
+          </div>
+        </li>
+
+        <li class="chapter">
+          <div class="ch-media">
+            <div class="pair">
+              <figure><img src="images/story-4-drape-before.jpg" alt="Four flat fused squares with kiwi, heron and map images resting on top of round moulds inside the kiln" width="1000" height="1000" loading="lazy"><span class="tag l">Before</span></figure>
+              <figure><img src="images/story-4-drape-after.jpg" alt="The same four squares after firing, now draped down over the round moulds" width="1000" height="1000" loading="lazy"><span class="tag r">After</span></figure>
+            </div>
+            <figcaption>Flat squares on their moulds, then draped after the third firing.</figcaption>
+          </div>
+          <div class="ch-text">
+            <span class="ch-num">Stage 04 · Firing 3</span>
+            <h3>Drape it into shape</h3>
+            <p>After two firings the piece is still flat. For a candle holder, it goes back into the kiln a third time, balanced on top of a round mould. This firing is cooler and slower. The glass softens just enough to fold down over the mould, and every fold falls a little differently.</p>
+            <p>Trinket dishes go through the same third firing, slumped down into a mould instead.</p>
+            <div class="tally" aria-label="All three firings done"><span class="on">Firing 1</span><span class="on">Firing 2</span><span class="on">Firing 3</span></div>
+          </div>
+        </li>
+
+        <li class="chapter">
+          <figure class="ch-media">
+            <img src="images/story-5-candle-heron.jpg" alt="The finished Mapua heron candle holder: clear glass with wavy draped sides, red and teal stringer and blue frit" width="1194" height="1200" loading="lazy">
+            <figcaption>The finished Mapua heron candle holder.</figcaption>
+          </figure>
+          <div class="ch-text">
+            <span class="ch-num">Stage 05 · Into the light</span>
+            <h3>Then it meets the light</h3>
+            <p>Kiln-formed glass only comes alive when light goes through it. Put a tealight inside and the clear glass glows, the stringer lines light up and the heron floats in the middle.</p>
+            <p>That's the moment I make every piece for, and it changes with every room and every time of day.</p>
+            <p class="fact">Cut · ground · built · three firings of up to 24 hours · one piece</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="curve">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Sculptural glass · 4–5 firings</span>
+        <h2>Creating the curve</h2>
+        <p>Sculptural pieces go back into the kiln again and again. This curve started as flat strips of clear glass and took four to five firings, each up to 24 hours, before it could stand on its own.</p>
+      </div>
+      <ol class="curve-steps">
+        <li><img src="images/curve-1.jpg" alt="Strips of clear glass fired into wavy ribbons, laid out on a wooden table" width="700" height="700" loading="lazy"><strong>Shape the strips</strong><span>Clear glass is fired into wavy ribbons.</span></li>
+        <li><img src="images/curve-2.jpg" alt="The wavy clear strips woven together with blue glass bands and fine stringer" width="700" height="700" loading="lazy"><strong>Weave</strong><span>Blue bands and stringer are woven through by hand.</span></li>
+        <li><img src="images/curve-3.jpg" alt="The woven piece laid out on the kiln shelf with blue bands and coloured stringer" width="661" height="700" loading="lazy"><strong>Into the kiln</strong><span>The weave is laid on the shelf, ready to fuse.</span></li>
+        <li><img src="images/curve-4.jpg" alt="The fused woven panel held up, now one solid piece with flowing stringer lines" width="700" height="700" loading="lazy"><strong>Fused as one</strong><span>Separate strips become a single panel.</span></li>
+        <li><img src="images/curve-5.jpg" alt="The fused panel draped over a curved mesh-covered mould inside the kiln" width="700" height="700" loading="lazy"><strong>Drape</strong><span>A final firing over a curved mould.</span></li>
+        <li><img src="images/curve-6.jpg" alt="The finished curve standing on its own, woven clear glass with blue bands and coloured lines" width="700" height="700" loading="lazy"><strong>The curve</strong><span>Finished, and standing on its own.</span></li>
+      </ol>
+      <div class="curve-foot">
+        <a class="btn ghost" href="gallery.html#sculptural">See the sculptural glass</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kiln" class="kiln">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Inside the kiln</span>
+        <h2>Most of the work happens where no one can see it</h2>
+        <p>Once the kiln lid closes, the glass follows a firing schedule: a set of temperatures and times that heats it, fuses it and then cools it slowly enough to stay strong. A single firing can take up to 24 hours, and a sculptural piece goes through it up to five times.</p>
+      </div>
+      <div class="kiln-grid">
+        <div class="curve">
+          <div class="curve-scroll">
+            <svg viewBox="0 0 720 320" role="img" aria-labelledby="curve-title curve-desc">
+              <title id="curve-title">A typical full fuse firing curve</title>
+              <desc id="curve-desc">Temperature rises slowly to about 680 °C and holds, rises quickly to about 800 °C to fuse, drops quickly to about 480 °C and holds to anneal, then cools slowly over many hours back to room temperature.</desc>
+              <g stroke="var(--kiln-line)" stroke-width="1">
+                <line x1="56" y1="280" x2="700" y2="280"/>
+                <line x1="56" y1="222.2" x2="700" y2="222.2" stroke-dasharray="2 4"/>
+                <line x1="56" y1="164.4" x2="700" y2="164.4" stroke-dasharray="2 4"/>
+                <line x1="56" y1="106.7" x2="700" y2="106.7" stroke-dasharray="2 4"/>
+                <line x1="56" y1="48.9" x2="700" y2="48.9" stroke-dasharray="2 4"/>
+              </g>
+              <g text-anchor="end">
+                <text x="48" y="284">0 °C</text>
+                <text x="48" y="226">200</text>
+                <text x="48" y="168">400</text>
+                <text x="48" y="111">600</text>
+                <text x="48" y="53">800</text>
+              </g>
+              <g text-anchor="middle">
+                <text x="56" y="302">0 h</text>
+                <text x="217" y="302">4 h</text>
+                <text x="378" y="302">8 h</text>
+                <text x="539" y="302">12 h</text>
+                <text x="700" y="302" text-anchor="end">16 h</text>
+              </g>
+              <path d="M56 274.2 L176.8 84.4 L196.9 84.4 L217 47.7 L225.1 47.7 L241.2 140.8 L281.4 140.8 L337.8 172.8 C420 240 560 270 700 272.8" fill="none" stroke="var(--kiln-glow)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              <g fill="var(--kiln-glow)" stroke="var(--kiln-surface)" stroke-width="3">
+                <circle cx="116.4" cy="179.3" r="11"/>
+                <circle cx="186.8" cy="84.4" r="11"/>
+                <circle cx="221" cy="47.7" r="11"/>
+                <circle cx="261.3" cy="140.8" r="11"/>
+                <circle cx="497.2" cy="247" r="11"/>
+              </g>
+              <g text-anchor="middle">
+                <text class="num" x="116.4" y="183.3">1</text>
+                <text class="num" x="186.8" y="88.4">2</text>
+                <text class="num" x="221" y="51.7">3</text>
+                <text class="num" x="261.3" y="144.8">4</text>
+                <text class="num" x="497.2" y="251">5</text>
+              </g>
+            </svg>
+          </div>
+          <ol class="curve-key">
+            <li><strong>Slow heat</strong><span>Glass cracks if it heats unevenly, so the first climb is gentle.</span></li>
+            <li><strong>Bubble squeeze · ~680 °C</strong><span>A hold while the glass softens lets trapped air escape from between the layers.</span></li>
+            <li><strong>Full fuse · ~800 °C</strong><span>The layers melt together into one piece with a glossy, rounded surface.</span></li>
+            <li><strong>Anneal · ~480 °C</strong><span>A long hold lets the whole piece settle to one temperature, removing hidden stress.</span></li>
+            <li><strong>Slow cool</strong><span>The kiln stays shut for hours more. Opening it early can crack the work.</span></li>
+          </ol>
+          <p class="curve-note">A typical full fuse schedule for 6 mm glass. Thicker and sculptural pieces need slower schedules, so a single firing can take up to 24 hours. Draping and slumping firings run cooler.</p>
+        </div>
+
+        <div class="kiln-side">
+          <div class="prose">
+            <h3>Why the glass has to match</h3>
+            <p>All glass expands as it heats and shrinks as it cools. The rate is called its COE, or coefficient of expansion. Fuse two glasses with different COEs and they pull against each other as they cool. The piece can crack, sometimes days later.</p>
+            <p>That's why I can't use any old glass. I only use specialist fusing glass that's made and tested to be compatible, and nearly all of it is imported. It's invisible in the finished piece, and it's the reason the piece lasts.</p>
+          </div>
+          <div class="layers">
+            <figure>
+              <img src="images/stack-before.jpg" alt="A small stack of cut glass layers seen from the side on the kiln shelf before firing" width="742" height="666" loading="lazy">
+              <figcaption>Before: separate layers</figcaption>
+            </figure>
+            <figure>
+              <img src="images/fused-edge.jpg" alt="The edge of a fused glass piece held between finger and thumb, showing one solid, rounded edge about 6 mm thick" width="511" height="900" loading="lazy">
+              <figcaption>After: one solid edge</figcaption>
+            </figure>
+          </div>
+          <div class="prose">
+            <p>At full fuse, glass naturally pulls toward about 6 mm thick. Stack it thinner and it draws in. Stack it thicker and it spreads. Every layer I add changes the final shape.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="materials">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Materials</span>
+        <h2>Glass that travels a long way to get here</h2>
+        <p>Fusing glass isn't window glass. It's specialist glass made to be compatible in the kiln, and very little of it is made in New Zealand. My sheet glass and frit come from makers like Bullseye Glass in the USA, and my millefiori comes from Italy.</p>
+      </div>
+      <div class="materials">
+        <article class="mat wide">
+          <img src="images/mat-fusing-glass.jpg" alt="Small pendants built from cut pieces of coloured fusing glass laid out on kiln shelf paper" width="900" height="900" loading="lazy">
+          <div class="body">
+            <span class="term">Fusing glass</span>
+            <h3>The foundation</h3>
+            <p>Sheet glass in clear and colours, made and tested to a single COE so every layer cools at the same rate. It's what lets me stack, fuse and fire again without the piece cracking apart.</p>
+            <p class="origin">Imported · Bullseye Glass, USA</p>
+          </div>
+        </article>
+        <article class="mat wide">
+          <img src="images/mat-dichroic.jpg" alt="Close-up of dichroic glass shimmering gold, pink and violet on dark glass" width="800" height="769" loading="lazy">
+          <div class="body">
+            <span class="term">Dichroic glass</span>
+            <h3>The shimmer</h3>
+            <p>Glass coated in microscopically thin layers of metal oxides, applied in a vacuum chamber. It shows one colour in reflected light and another in transmitted light, so it shifts as you move. It's specialist and expensive, so I use it in small, deliberate accents.</p>
+            <p class="origin">Imported · used sparingly</p>
+          </div>
+        </article>
+        <article class="mat">
+          <img src="images/mat-frit-jars.jpg" alt="Jars of Bullseye frit labelled Mineral Green and Blue Black on the studio bench, with a bag of fine green frit" width="900" height="831" loading="lazy">
+          <div class="body">
+            <span class="term">Frit</span>
+            <h3>The texture</h3>
+            <p>Fusing glass crushed into grains, from fine powder to coarse chips. Sifted or placed by hand, it fuses into speckles, leaves and soft washes of colour.</p>
+            <p class="origin">Imported · Bullseye Glass, USA</p>
+          </div>
+        </article>
+        <article class="mat">
+          <img src="images/mat-millefiori.jpg" alt="A grey fused dish set with five round millefiori flowers in yellow, blue and green" width="632" height="695" loading="lazy">
+          <div class="body">
+            <span class="term">Millefiori</span>
+            <h3>The flowers</h3>
+            <p>Italian for "a thousand flowers". Rods of patterned glass cane are sliced into thin discs, and the pattern runs right through each one.</p>
+            <p class="origin">Imported · Italy</p>
+          </div>
+        </article>
+        <article class="mat">
+          <img src="images/mat-stringer.jpg" alt="A fused piece with stripes of yellow and red stringer over clear textured glass" width="800" height="720" loading="lazy">
+          <div class="body">
+            <span class="term">Stringer</span>
+            <h3>The lines</h3>
+            <p>Fusing glass pulled into rods thinner than spaghetti. Laid down whole, they fuse into fine lines, like the stripes on this piece and the coloured lines through the curve.</p>
+            <p class="origin">Imported · compatible fusing glass</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="one-of-a-kind">
+    <div class="wrap unique">
+      <div class="sec-head">
+        <span class="label">One of a kind</span>
+        <h2>What goes into every piece</h2>
+        <p>I can use the same glass, the same design and the same kiln schedule twice, and still get two different pieces. That isn't a flaw. It's what makes each one yours alone.</p>
+      </div>
+      <ul class="reasons">
+        <li><strong>Cut and ground by hand</strong><span>Every edge is scored, snapped and ground by hand. No two cuts are identical, so no two layouts are either.</span></li>
+        <li><strong>Up to five firings</strong><span>Necklaces take 1–2 firings, candle holders 3, sculptural pieces 4–5. Each firing can take up to 24 hours, and the kiln can't be opened until it has cooled.</span></li>
+        <li><strong>Glass from across the world</strong><span>Specialist fusing glass and frit from the USA, millefiori from Italy, all compatible so the finished piece stays strong.</span></li>
+        <li><strong>Dichroic is precious</strong><span>Dichroic glass is specialist and expensive. When you see that shimmer in a piece, it was placed there on purpose.</span></li>
+        <li><strong>The glass moves</strong><span>At fusing heat, glass flows. I set the starting point. The kiln decides where every colour finally rests.</span></li>
+        <li><strong>One firing, one result</strong><span>Each firing produces exactly what's on the shelf that day. I can make something similar, but never the same piece again.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Gallery</span>
+        <h2>Pieces from the kiln</h2>
+        <p>Necklaces, magnets, candle holders, trinket dishes and sculpture. Each one went through its own journey and came out as something that won't happen again.</p>
+      </div>
+      <ul class="gallery">
+        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/c-heron-holder.jpg" alt="Clear draped candle holder with a Mapua heron image, red and teal stringer and blue frit" width="557" height="560" loading="lazy"></a><figcaption>Candle holder · Mapua heron</figcaption></figure></li>
+        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/s-curve.jpg" alt="Standing curved panel of woven clear glass with blue strips and fine coloured stringer" width="560" height="560" loading="lazy"></a><figcaption>Sculpture · the curve</figcaption></figure></li>
+        <li><figure><a href="gallery.html#pendants"><img src="images/gallery/thumbs/p-trio.jpg" alt="Three pendants in dichroic, violet and black-and-turquoise glass on black cords" width="560" height="447" loading="lazy"></a><figcaption>Pendants · dichroic and clear</figcaption></figure></li>
+        <li><figure><a href="gallery.html#magnets"><img src="images/gallery/thumbs/inv-magnets.jpg" alt="Fused glass fridge magnets with kiwi, fern and New Zealand map images, laid out on a cutting mat" width="420" height="560" loading="lazy"></a><figcaption>Magnets · kiwi &amp; New Zealand</figcaption></figure></li>
+        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/c-kiwi-holder.jpg" alt="Clear draped candle holder with a kiwi image and teal stringer" width="560" height="445" loading="lazy"></a><figcaption>Candle holder · kiwi</figcaption></figure></li>
+        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/s-blue-wave.jpg" alt="Twisting blue and white glass form rising from a yellow-green base" width="560" height="523" loading="lazy"></a><figcaption>Sculpture · blue waterfall</figcaption></figure></li>
+        <li><figure><a href="gallery.html#pendants"><img src="images/gallery/thumbs/p-gold-dichroic.jpg" alt="Long clear pendant with a gold dichroic stripe and dots of frit" width="560" height="560" loading="lazy"></a><figcaption>Pendant · gold dichroic</figcaption></figure></li>
+        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/d-shell-dish.jpg" alt="Clear square dish holding small shells and a sea urchin" width="560" height="560" loading="lazy"></a><figcaption>Trinket dish · holding the beach</figcaption></figure></li>
+        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/s-black-curve.jpg" alt="Glossy black glass form curving up from a green base" width="560" height="476" loading="lazy"></a><figcaption>Sculpture · black waterfall</figcaption></figure></li>
+        <li><figure><a href="gallery.html#pendants"><img src="images/gallery/thumbs/inv-necklaces.jpg" alt="Fused glass necklaces mounted on Glass Adventures cards" width="560" height="400" loading="lazy"></a><figcaption>Necklaces · on their cards</figcaption></figure></li>
+        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/d-striped-bowl.jpg" alt="Clear wavy bowl with yellow and red stripes and blue frit" width="560" height="501" loading="lazy"></a><figcaption>Candle holder · yellow and red</figcaption></figure></li>
+        <li><figure><a href="gallery.html#pendants"><img src="images/gallery/thumbs/p-red-triangle.jpg" alt="Clear pendant with a red triangle, stringer lines and scattered frit" width="560" height="560" loading="lazy"></a><figcaption>Pendant · red triangle</figcaption></figure></li>
+      </ul>
+      <div class="gallery-more">
+        <a class="btn primary" href="gallery.html">See all 71 pieces in the gallery</a>
+        <p class="gallery-note">You'll find my work at local markets around Nelson. If you'd like to see what's in the studio, or talk about a commission, <a href="#contact">get in touch</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="workshops">
+    <div class="wrap ws">
+      <div>
+        <span class="label">Workshops</span>
+        <h2>Make your own fused glass</h2>
+        <p>The best way to understand this process is to do it. In a small-group session in my Nelson studio you'll cut and design your own pieces. I'll fire them in the kiln, and they'll be ready to collect.</p>
+        <ul>
+          <li>Fused glass pendants and small pieces</li>
+          <li>All glass, tools and safety gear provided</li>
+          <li>Small groups, so everyone gets hands-on help</li>
+          <li>No experience needed</li>
+        </ul>
+      </div>
+      <div>
+        <div class="note">
+          <p><strong>First dates coming soon.</strong> Get in touch to register your interest and I'll let you know when bookings open. Private group sessions can also be arranged.</p>
+        </div>
+        <a class="btn primary" href="#contact" style="align-self:flex-start">Register interest</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <span class="label">Contact</span>
+      <h2>Say hello</h2>
+      <p>For commissions, workshop bookings, or to ask about a piece you've seen, email:</p>
+      <div class="email-row">
+        <span class="email" id="email">kerri@glassadventures.art</span>
+        <button class="btn ghost" id="copy" type="button">Copy email</button>
+      </div>
+      <p id="copy-status" aria-live="polite"></p>
+      <p class="label">Studio in Nelson, New Zealand · visits by appointment</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Glass Adventures · Nelson, New Zealand</span>
+    <span>Glass Adventures is a trading name of CoffeeTalk Consulting Limited</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var fuse=document.getElementById('fuse'),range=document.getElementById('fuse-range');
+  if(fuse&&range){
+    var set=function(){fuse.style.setProperty('--pos',range.value+'%');};
+    range.addEventListener('input',set);set();
+  }
+  var btn=document.getElementById('copy'),out=document.getElementById('copy-status'),el=document.getElementById('email');
+  btn.addEventListener('click',function(){
+    var text=el.textContent.trim();
+    function fallback(){
+      var r=document.createRange();r.selectNodeContents(el);
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      out.textContent='Email selected. Press Ctrl+C or Cmd+C to copy.';
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){out.textContent='Email copied.';},fallback);
+    } else fallback();
+  });
+})();
+</script>
+</body>
+</html>
