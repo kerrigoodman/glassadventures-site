@@ -188,13 +188,19 @@ def card(p, href_prefix=""):
     e = html.escape
     status = p["status"]
     pill = '<span class="pill avail">Available</span>' if status == "available" else '<span class="pill sold">Sold</span>'
-    reel_pill = '<span class="pill reel">▶ Reel</span>' if p["reels"] else ""
     n = len(p["photos"])
-    meta = f'{n} making photo{"" if n == 1 else "s"}' + (" · reel" if p["reels"] else "")
+    meta = f'{n} image{"" if n == 1 else "s"}'
+    reel_btn = ""
+    if p["reels"]:
+        label = f'Watch the reel of {e(p["name"])}'
+        if href_prefix:  # home page: jump to the collection page with the reel open
+            reel_btn = f'<a class="reel-btn" href="{href_prefix}#reel-{p["slug"]}" aria-label="{label}">▶ Watch the reel</a>'
+        else:
+            reel_btn = f'<button class="reel-btn" type="button" data-slug="{p["slug"]}" aria-label="{label}">▶ Watch the reel</button>'
     return (f'        <li class="pc" data-status="{status}"><a href="{href_prefix}#{p["slug"]}" data-slug="{p["slug"]}">'
             f'<span class="pc-img"><img src="images/collection/thumbs/{p["cover"]}.jpg" alt="{e(p["name"])}" loading="lazy">'
-            f'{pill}{reel_pill}</span><span class="pc-body"><span class="pc-name">{e(p["name"])}</span>'
-            f'{pips(p["firings"])}<span class="pc-meta">{meta}</span></span></a></li>')
+            f'{pill}</span><span class="pc-body"><span class="pc-name">{e(p["name"])}</span>'
+            f'{pips(p["firings"])}<span class="pc-meta">{meta}</span></span></a>{reel_btn}</li>')
 
 
 def public_json(pieces):
