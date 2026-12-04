@@ -29,7 +29,7 @@ stored as that artifact's assets (asset id = the 32-character id in the piece da
 
 ## What the script does
 
-- Names on the website come from each piece's price-sheet name (`sheetName`), falling back to `name`.
+- Names on the website come from each piece's inventory name (`name`), falling back to `sheetName`.
 - Pieces with stock (`qty` > 0) show as Available; `qty` 0 shows as Sold. Pieces with no photo are skipped.
 - Story text comes from `notes`. Prices, payment links and stock numbers are never published.
 - Photos: 1280 px full size plus 640 px thumbnails. Reels: H.264 MP4 plus a poster frame.

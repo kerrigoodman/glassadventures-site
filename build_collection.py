@@ -68,8 +68,8 @@ def slugify(text):
 
 
 def display_name(p):
-    # Customer-facing names come from the price-sheet name; fall back to the inventory name.
-    return (p.get("sheetName") or p.get("name") or "Untitled piece").strip()
+    # Website names come from the inventory name; fall back to the price-sheet name.
+    return (p.get("name") or p.get("sheetName") or "Untitled piece").strip()
 
 
 def build_model(raw):
