@@ -2,7 +2,10 @@
 """
 Glass Adventures nightly sync: rebuilds the "Available now" page (collection.html)
 and the home page preview (index.html, between COLLECTION:START/END markers)
-from the Glass Adventures Inventory app's `pieces` collection.
+from the Glass Adventures Inventory app's `pieces` collection, and updates the
+Gallery (gallery.html) items that are linked to an inventory piece with
+data-piece="<inventory id>": name, story, Sold status and reel button.
+Which pieces are in the Gallery, their category and their photos stay as set by hand.
 
 Usage
   python3 build_collection.py missing --site SITE --pieces pieces.json
@@ -279,6 +282,92 @@ def remove_orphans(site):
     return removed
 
 
+# ---------------------------------------------------------------- gallery
+
+ATTR_RE = re.compile(r'([a-z][a-z-]*)="([^"]*)"')
+
+
+def parse_attrs(text):
+    return [[k, v] for k, v in ATTR_RE.findall(text)]
+
+
+def set_attr(attrs, key, value):
+    """Set (value is a str) or remove (value is None) an attribute, keeping the order."""
+    for pair in attrs:
+        if pair[0] == key:
+            if value is None:
+                attrs.remove(pair)
+            else:
+                pair[1] = value
+            return
+    if value is not None:
+        attrs.append([key, value])
+
+
+def join_attrs(attrs):
+    return " ".join(f'{k}="{v}"' for k, v in attrs)
+
+
+def esc_attr(text):
+    return html.escape(text, quote=True).replace("\r\n", "\n").replace("\n", "&#10;")
+
+
+GALLERY_LI_RE = re.compile(r'<li ([^>]*\bdata-piece="([^"]+)"[^>]*)>(.*?)</li>', re.S)
+
+
+def render_gallery(text, raw_by_id, reel_ok):
+    """Update every Gallery item linked to an inventory piece. Returns (new_text, changes)."""
+    changes = []
+
+    def one(m):
+        li_attrs_txt, pid, inner = m.group(1), m.group(2), m.group(3)
+        p = raw_by_id.get(pid)
+        if p is None:
+            return m.group(0)  # piece no longer in the inventory: leave the item as it is
+        a_m = re.match(r'<a ([^>]*)>', inner)
+        img_m = re.search(r'<img [^>]*>', inner)
+        k_m = re.search(r'<span class="k">([^<]*)</span>', inner)
+        if not (a_m and img_m and k_m and inner.rstrip().endswith(("</a>", "</button>"))):
+            return m.group(0)  # unexpected markup: don't touch it
+        name = display_name(p)
+        sold = num(p.get("qty")) <= 0
+        story = (p.get("notes") or "").strip()
+        reel = next((r["id"] for r in (p.get("reels") or []) if r and r.get("id") in reel_ok), None)
+
+        li_attrs = parse_attrs(li_attrs_txt)
+        set_attr(li_attrs, "data-sold", "1" if sold else None)
+        a_attrs = parse_attrs(a_m.group(1))
+        set_attr(a_attrs, "data-title", esc_attr(name))
+        set_attr(a_attrs, "data-reel", reel)
+        set_attr(a_attrs, "data-story", esc_attr(story) if story else None)
+
+        other_pills = re.findall(r'<span class="pill (?!sold")[^"]*">[^<]*</span>', inner)
+        pills = (['<span class="pill sold">Sold</span>'] if sold else []) + other_pills
+        img = img_m.group(0)
+        pic = f'<span class="ph">{img}{"".join(pills)}</span>' if pills else img
+        cap = f'<span class="cap"><span class="t">{html.escape(name, quote=True)}</span><span class="k">{k_m.group(1)}</span></span>'
+        btn = '<button class="reel-btn" type="button">▶ Watch the reel</button>' if reel else ""
+        out = f'<li {join_attrs(li_attrs)}><a {join_attrs(a_attrs)}>{pic}{cap}</a>{btn}</li>'
+        if out != m.group(0):
+            old_t = re.search(r'<span class="t">([^<]*)</span>', inner)
+            old_name = html.unescape(old_t.group(1)) if old_t else ""
+            what = []
+            if old_name != name:
+                what.append(f'renamed from "{old_name}"')
+            if ('data-sold="1"' in li_attrs_txt) != sold:
+                what.append("now Sold" if sold else "now not Sold")
+            old_story = re.search(r'data-story="([^"]*)"', a_m.group(1))
+            if (html.unescape(old_story.group(1)) if old_story else "") != story:
+                what.append("story updated")
+            old_reel = re.search(r'data-reel="([^"]*)"', a_m.group(1))
+            if (old_reel.group(1) if old_reel else None) != reel:
+                what.append("reel updated" if reel else "reel removed")
+            changes.append(f"{name}: " + (", ".join(what) or "details updated"))
+        return out
+
+    return GALLERY_LI_RE.sub(one, text), changes
+
+
 # ---------------------------------------------------------------- main
 
 def strip_date(t):
@@ -294,7 +383,8 @@ def main():
     ap.add_argument("--date")
     a = ap.parse_args()
 
-    pieces = build_model(load_pieces(a.pieces))
+    raw = load_pieces(a.pieces)
+    pieces = build_model(raw)
     if not pieces:
         print("ERROR: the inventory returned no pieces with photos; refusing to empty the website.")
         return 2
@@ -327,7 +417,17 @@ def main():
         print("ERROR:", e)
         return 2
 
-    if not need and strip_date(coll_same_date) == strip_date(coll_old) and idx_new == idx_old:
+    gal_path = os.path.join(a.site, "gallery.html")
+    gal_old = gal_new = None
+    gal_changes = []
+    if os.path.exists(gal_path):
+        with open(gal_path, encoding="utf-8") as f:
+            gal_old = f.read()
+        reel_ok = {os.path.splitext(os.path.basename(x))[0] for x in glob.glob(os.path.join(a.site, "reels", "*.mp4"))}
+        reel_ok |= {i for k, i in need if k == "reel"}
+        gal_new, gal_changes = render_gallery(gal_old, {p["_id"]: p for p in raw if p.get("_id")}, reel_ok)
+
+    if not need and strip_date(coll_same_date) == strip_date(coll_old) and idx_new == idx_old and gal_new == gal_old:
         print("No changes: the website already matches the inventory.")
         return 3
 
@@ -340,6 +440,9 @@ def main():
         f.write(coll_new)
     with open(idx_path, "w", encoding="utf-8") as f:
         f.write(idx_new)
+    if gal_new is not None and gal_new != gal_old:
+        with open(gal_path, "w", encoding="utf-8") as f:
+            f.write(gal_new)
     removed = remove_orphans(a.site)
 
     # summary
@@ -366,6 +469,8 @@ def main():
             print(f"  {n['name']}: now {n['status']}")
         elif o != {k: v for k, v in n.items() if not k.startswith('_')}:
             print(f"  {n['name']}: photos/story/details updated")
+    for c in gal_changes:
+        print("  gallery:", c)
     print(f"  new photos: {sum(1 for k, _ in need if k == 'photo')}, new reels: {sum(1 for k, _ in need if k == 'reel')}, files removed: {len(removed)}")
     print(f"  available: {sum(1 for p in pieces if p['status'] == 'available')}, sold: {sum(1 for p in pieces if p['status'] == 'sold')}")
     return 0

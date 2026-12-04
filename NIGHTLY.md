@@ -23,8 +23,8 @@ stored as that artifact's assets (asset id = the 32-character id in the piece da
    - exit 3: nothing changed, stop without committing.
    - exit 2: something is missing; do not commit; report the error.
    - exit 0: check `git -C site status`, then commit and push to `main`.
-     Only `collection.html`, `index.html`, `images/collection/` and `reels/` should change;
-     if anything else changed, do not push.
+     Only `collection.html`, `index.html`, `gallery.html`, `images/collection/` and `reels/`
+     should change; if anything else changed, do not push.
 6. Report the SUMMARY lines.
 
 ## What the script does
@@ -35,4 +35,10 @@ stored as that artifact's assets (asset id = the 32-character id in the piece da
 - Photos: 1280 px full size plus 640 px thumbnails. Reels: H.264 MP4 plus a poster frame.
 - Rewrites the shelf, counts and "Updated" date on `collection.html`, and the 4-piece preview
   between `<!-- COLLECTION:START -->` and `<!-- COLLECTION:END -->` on `index.html`.
+- Gallery (`gallery.html`): updates only the items linked to an inventory piece with
+  `data-piece="<inventory id>"` on their `<li>`. For each, it sets the name (`data-title` and caption),
+  the story (`data-story`, from `notes`, shown in the viewer), Sold status (`qty` 0) and the reel button
+  (the piece's reel, once its MP4 is on the site). The photo, category and which pieces are in the
+  Gallery stay as set by hand. Items whose piece is no longer in the inventory are left unchanged.
+  To link a new Gallery item, add `data-piece="<inventory id>"` to its `<li>`.
 - Deletes collection photos/reels that no page references any more (recoverable from git history).
