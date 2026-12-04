@@ -110,6 +110,9 @@ section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 .fresh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
 .pc a{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s ease, transform .2s ease}
 .pc a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pc{display:flex;flex-direction:column}.pc>a{flex:1;height:auto}
+.reel-btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:36px;margin-top:8px;font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--accent);background:var(--surface);border:1.5px solid var(--accent);border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none}
+.reel-btn:hover{background:var(--accent);color:var(--accent-ink)}
 .pc-img{position:relative;display:block;aspect-ratio:1/1;background:var(--bg)}
 .pc-img img{display:block;width:100%;height:100%;object-fit:cover}
 .pill{position:absolute;top:10px;font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
@@ -322,10 +325,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <ul class="fresh">
       <!-- COLLECTION:START -->
-        <li class="pc" data-status="available"><a href="collection.html#mapua-standing-tile" data-slug="mapua-standing-tile"><span class="pc-img"><img src="images/collection/thumbs/e1491aefc81826046bf5b17dadcc2e52.jpg" alt="Mapua Standing Tile" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Mapua Standing Tile</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">1 making photo</span></span></a></li>
-        <li class="pc" data-status="available"><a href="collection.html#trinket-dish-double-with-black-base" data-slug="trinket-dish-double-with-black-base"><span class="pc-img"><img src="images/collection/thumbs/a668ad866a6a44491f51eb0ac54f83bc.jpg" alt="Trinket Dish Double with Black Base" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Trinket Dish Double with Black Base</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">2 making photos</span></span></a></li>
-        <li class="pc" data-status="available"><a href="collection.html#fused-glass-christmas-trees-with-candle" data-slug="fused-glass-christmas-trees-with-candle"><span class="pc-img"><img src="images/collection/thumbs/4b9a3ff248d5313f7301d845486fcb65.jpg" alt="Fused Glass Christmas Trees with Candle" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Fused Glass Christmas Trees with Candle</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">2 making photos</span></span></a></li>
-        <li class="pc" data-status="available"><a href="collection.html#fused-glass-christmas-tree" data-slug="fused-glass-christmas-tree"><span class="pc-img"><img src="images/collection/thumbs/3512e678624440299d4ffa4dbb999869.jpg" alt="Fused Glass Christmas Tree" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Fused Glass Christmas Tree</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">8 making photos</span></span></a></li>
+        <li class="pc" data-status="available"><a href="collection.html#mapua-standing-tile" data-slug="mapua-standing-tile"><span class="pc-img"><img src="images/collection/thumbs/e1491aefc81826046bf5b17dadcc2e52.jpg" alt="Mapua Standing Tile" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Mapua Standing Tile</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">1 image</span></span></a></li>
+        <li class="pc" data-status="available"><a href="collection.html#trinket-dish-double-with-black-base" data-slug="trinket-dish-double-with-black-base"><span class="pc-img"><img src="images/collection/thumbs/a668ad866a6a44491f51eb0ac54f83bc.jpg" alt="Trinket Dish Double with Black Base" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Trinket Dish Double with Black Base</span><span class="pips" aria-label="2 firings"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2 firings</b></span><span class="pc-meta">2 images</span></span></a></li>
+        <li class="pc" data-status="available"><a href="collection.html#fused-glass-christmas-trees-with-candle" data-slug="fused-glass-christmas-trees-with-candle"><span class="pc-img"><img src="images/collection/thumbs/4b9a3ff248d5313f7301d845486fcb65.jpg" alt="Fused Glass Christmas Trees with Candle" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Fused Glass Christmas Trees with Candle</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">2 images</span></span></a></li>
+        <li class="pc" data-status="available"><a href="collection.html#fused-glass-christmas-tree" data-slug="fused-glass-christmas-tree"><span class="pc-img"><img src="images/collection/thumbs/3512e678624440299d4ffa4dbb999869.jpg" alt="Fused Glass Christmas Tree" loading="lazy"><span class="pill avail">Available</span></span><span class="pc-body"><span class="pc-name">Fused Glass Christmas Tree</span><span class="pips" aria-label="1 firing"><i class="on"></i><i></i><i></i><i></i><i></i><b>1 firing</b></span><span class="pc-meta">8 images</span></span></a></li>
       <!-- COLLECTION:END -->
       </ul>
       <div class="fresh-more">
@@ -619,7 +622,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           </div>
         </article>
         <article class="mat">
-          <img src="images/mat-millefiori.jpg" alt="A grey fused dish set with five round millefiori flowers in yellow, blue and green" width="632" height="695" loading="lazy">
+          <img src="images/mat-millefiori.jpg" alt="A small dark fused piece set with five round millefiori flowers in yellow, blue and green" width="632" height="695" loading="lazy">
           <div class="body">
             <span class="term">Millefiori</span>
             <h3>The flowers</h3>
@@ -666,21 +669,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p>Necklaces, magnets, candle holders, trinket dishes and sculpture. Each one went through its own journey and came out as something that won't happen again.</p>
       </div>
       <ul class="gallery">
-        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/c-heron-holder.jpg" alt="Clear draped candle holder with a Mapua heron image, red and teal stringer and blue frit" width="557" height="560" loading="lazy"></a><figcaption>Candle holder · Mapua heron</figcaption></figure></li>
-        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/s-curve.jpg" alt="Standing curved panel of woven clear glass with blue strips and fine coloured stringer" width="560" height="560" loading="lazy"></a><figcaption>Sculpture · the curve</figcaption></figure></li>
+        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/c-heron-holder.jpg" alt="Clear draped candle holder with a Mapua heron image, red and teal stringer and blue frit" width="557" height="560" loading="lazy"></a><figcaption>Holder or dish · Mapua heron</figcaption></figure></li>
+        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/s-curve.jpg" alt="Standing curved panel of woven clear glass with blue strips and fine coloured stringer" width="560" height="560" loading="lazy"></a><figcaption>Sculpture · The Wave</figcaption></figure></li>
         <li><figure><a href="gallery.html#pendants"><img src="images/gallery/thumbs/p-trio.jpg" alt="Three pendants in dichroic, violet and black-and-turquoise glass on black cords" width="560" height="447" loading="lazy"></a><figcaption>Pendants · dichroic and clear</figcaption></figure></li>
         <li><figure><a href="gallery.html#magnets"><img src="images/gallery/thumbs/inv-magnets.jpg" alt="Fused glass fridge magnets with kiwi, fern and New Zealand map images, laid out on a cutting mat" width="420" height="560" loading="lazy"></a><figcaption>Magnets · kiwi &amp; New Zealand</figcaption></figure></li>
-        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/c-kiwi-holder.jpg" alt="Clear draped candle holder with a kiwi image and teal stringer" width="560" height="445" loading="lazy"></a><figcaption>Candle holder · kiwi</figcaption></figure></li>
-        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/s-blue-wave.jpg" alt="Twisting blue and white glass form rising from a yellow-green base" width="560" height="523" loading="lazy"></a><figcaption>Sculpture · blue waterfall</figcaption></figure></li>
+        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/c-kiwi-holder.jpg" alt="Clear draped candle holder with a kiwi image and teal stringer" width="560" height="445" loading="lazy"></a><figcaption>Holder or dish · kiwi</figcaption></figure></li>
+        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/s-blue-wave.jpg" alt="Twisting blue and white glass form rising from a yellow-green base" width="560" height="523" loading="lazy"></a><figcaption>Sculpture · Huka Falls</figcaption></figure></li>
         <li><figure><a href="gallery.html#pendants"><img src="images/gallery/thumbs/p-gold-dichroic.jpg" alt="Long clear pendant with a gold dichroic stripe and dots of frit" width="560" height="560" loading="lazy"></a><figcaption>Pendant · gold dichroic</figcaption></figure></li>
-        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/d-shell-dish.jpg" alt="Clear square dish holding small shells and a sea urchin" width="560" height="560" loading="lazy"></a><figcaption>Trinket dish · holding the beach</figcaption></figure></li>
-        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/s-black-curve.jpg" alt="Glossy black glass form curving up from a green base" width="560" height="476" loading="lazy"></a><figcaption>Sculpture · black waterfall</figcaption></figure></li>
+        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/d-shell-dish.jpg" alt="Clear square dish holding small shells and a sea urchin" width="560" height="560" loading="lazy"></a><figcaption>Sculpture · Forest</figcaption></figure></li>
+        <li><figure><a href="gallery.html#sculptural"><img src="images/gallery/thumbs/s-black-curve.jpg" alt="Glossy black glass form curving up from a green base" width="560" height="476" loading="lazy"></a><figcaption>Sculpture · Moss Fall</figcaption></figure></li>
         <li><figure><a href="gallery.html#pendants"><img src="images/gallery/thumbs/inv-necklaces.jpg" alt="Fused glass necklaces mounted on Glass Adventures cards" width="560" height="400" loading="lazy"></a><figcaption>Necklaces · on their cards</figcaption></figure></li>
-        <li><figure><a href="gallery.html#candle"><img src="images/gallery/thumbs/d-striped-bowl.jpg" alt="Clear wavy bowl with yellow and red stripes and blue frit" width="560" height="501" loading="lazy"></a><figcaption>Candle holder · yellow and red</figcaption></figure></li>
+        <li><figure><a href="gallery.html#bowls"><img src="images/gallery/thumbs/d-striped-bowl.jpg" alt="Clear wavy bowl with yellow and red stripes and blue frit" width="560" height="501" loading="lazy"></a><figcaption>Bowl · yellow and red</figcaption></figure></li>
         <li><figure><a href="gallery.html#pendants"><img src="images/gallery/thumbs/p-red-triangle.jpg" alt="Clear pendant with a red triangle, stringer lines and scattered frit" width="560" height="560" loading="lazy"></a><figcaption>Pendant · red triangle</figcaption></figure></li>
       </ul>
       <div class="gallery-more">
-        <a class="btn primary" href="gallery.html">See all 71 pieces in the gallery</a>
+        <a class="btn primary" href="gallery.html">See the whole gallery</a>
         <p class="gallery-note">You'll find my work at local markets around Nelson. If you'd like to see what's in the studio, or talk about a commission, <a href="#contact">get in touch</a>.</p>
       </div>
     </div>
@@ -751,5 +754,5 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   });
 })();
 </script>
-</body>
-</html>
+
+</body></html>
